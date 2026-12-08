@@ -4,6 +4,14 @@ import { createServerClient } from "@supabase/ssr";
 const ROTAS_PUBLICAS = ["/login"];
 
 export async function proxy(request: NextRequest) {
+  // Rotas de API cuidam da própria autenticação (cookie de sessão de admin, CRON_SECRET do
+  // Vercel Cron, ou a chave Bearer da API externa em /api/v1 — ver src/lib/api/externalAuth.ts).
+  // Sai antes mesmo de criar o cliente Supabase: sem isso, esse proxy redirecionava qualquer
+  // chamada sem cookie de sessão pra /login antes de a rota validar seu próprio header.
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.next({ request });
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

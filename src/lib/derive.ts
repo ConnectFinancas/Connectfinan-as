@@ -134,7 +134,7 @@ export function emptyMarketplaceManual(): Record<MarketplaceCanal, MarketplaceMe
 }
 
 // Configuração de DRE específica de um cliente — ver campos equivalentes em ClientFinanceData.
-type DreConfig = {
+export type DreConfig = {
   classificacoesForaDoDre?: string[];
   categoriasForaDoDre?: { classificacao: string; categoria: string }[];
   classificacoesNoCmv?: string[];
