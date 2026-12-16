@@ -1,4 +1,4 @@
-export type ClientStatus = "ativo" | "em_breve";
+export type ClientStatus = "ativo" | "em_breve" | "inativo";
 
 export type Client = {
   slug: string;

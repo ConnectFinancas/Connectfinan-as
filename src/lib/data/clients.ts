@@ -24,7 +24,7 @@ export const clients: Client[] = [
     monogram: "TB",
     accent: "#ef4444",
     accentDark: "#b91c1c",
-    status: "ativo",
+    status: "inativo",
     responsible: "Ewerton Lucas",
     regime: "Simples Nacional",
   },

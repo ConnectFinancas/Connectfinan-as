@@ -32,7 +32,7 @@ export default async function ClientPortfolioPage() {
   // Colaborador só vê os clientes liberados pra ele; admin (e, por segurança, qualquer
   // perfil não reconhecido) vê tudo. Cliente nunca chega aqui — o proxy já redireciona
   // ele direto pro próprio painel.
-  let clientesVisiveis = clients;
+  let clientesVisiveis = clients.filter((c) => c.status !== "inativo");
   if (profile?.role === "colaborador") {
     const supabase = await createClient();
     const { data: permissoes } = await supabase

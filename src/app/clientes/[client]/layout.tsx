@@ -44,7 +44,7 @@ export default async function ClientLayout({ children, params }: LayoutProps<"/c
   const { client: slug } = await params;
   const client = getClient(slug);
   const ehTarefas = client?.tipo === "tarefas";
-  if (!client || (!ehTarefas && !getFinanceData(slug))) notFound();
+  if (!client || client.status === "inativo" || (!ehTarefas && !getFinanceData(slug))) notFound();
 
   const shell = (
     <div
