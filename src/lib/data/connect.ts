@@ -2119,7 +2119,15 @@ export const connectData: ClientFinanceData = {
   // engano): r1430 (Verde Vale Campina, R$681,70) e r1429 (Verde Vale sem Campina, R$248,40).
   // Ficaram pendentes de confirmação do Ewerton (valor não bate com nenhum padrão claro): r1496
   // (GMF Advogados, nov, R$350) e os já conhecidos r1596/r1597 (Julia Suelen, dez, R$2.000/R$792).
-  dataVersion: 42,
+  // Bump 42 → 43: a pedido do Ewerton em 18/12/2026, conferido com o print do "Relatório de
+  // Recebimentos" IXC de Certificado Digital (01-30/11/2026, 16 títulos, R$3.305,12) — bate 100%
+  // com os 15 já identificados nesta sessão. Confirmado e corrigido: r1496 (GMF Advogados, R$350)
+  // vira Certificado Digital (estava pendente de confirmação). r305 (Djane M. S. do Monte Peças
+  // Automotivas) já estava correta como Certificado Digital, mas com data/valor aproximados (o
+  // recebimento tinha sido assumido igual ao vencimento, 30/10, por falta do relatório de
+  // recebimentos de outubro) — agora com o dado real do print: recebimento 02/11/2026, valor
+  // R$204,06 (R$200 + R$4,06 de acréscimo).
+  dataVersion: 43,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
   // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
@@ -2486,7 +2494,7 @@ export const connectData: ClientFinanceData = {
     { id: "r302", cliente: "DJANE M. S. DO MONTE PECAS AUTOMOTIVAS", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório analítico IXC (ID título 1013, cliente ID 75)", vencimento: "2026-08-20", valor: 300.0, status: "recebido", recebimento: "2026-08-20" },
     { id: "r303", cliente: "DJANE M. S. DO MONTE PECAS AUTOMOTIVAS", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório analítico IXC (ID título 1014, cliente ID 75)", vencimento: "2026-09-20", valor: 300.0, status: "recebido", recebimento: "2026-09-18" },
     { id: "r304", cliente: "DJANE M. S. DO MONTE PECAS AUTOMOTIVAS", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório analítico IXC (ID título 1015, cliente ID 75)", vencimento: "2026-10-20", valor: 300.0, status: "recebido", recebimento: "2026-10-19" },
-    { id: "r305", cliente: "DJANE M. S. DO MONTE PECAS AUTOMOTIVAS", categoria: "Certificado Digital", classificacao: "CERTIFICADO DIGITAL", descricao: "Contas a receber — relatório analítico IXC (ID título 10011, cliente ID 75) — data de recebimento exata não confirmada (fora da janela do relatório de recebimentos, jul-out/2026), usado o vencimento como aproximação", vencimento: "2026-10-30", valor: 200.0, status: "recebido", recebimento: "2026-10-30" },
+    { id: "r305", cliente: "DJANE M. S. DO MONTE PECAS AUTOMOTIVAS", categoria: "Certificado Digital", classificacao: "CERTIFICADO DIGITAL", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10011)", vencimento: "2026-10-30", valor: 204.06, status: "recebido", recebimento: "2026-11-02" },
     { id: "r306", cliente: "DM CONTEMPORANEO LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório analítico IXC (ID título 8319, cliente ID 327)", vencimento: "2026-07-10", valor: 347.0, status: "recebido", recebimento: "2026-07-06" },
     { id: "r307", cliente: "DM CONTEMPORANEO LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório analítico IXC (ID título 8320, cliente ID 327)", vencimento: "2026-08-10", valor: 347.0, status: "recebido", recebimento: "2026-08-06" },
     { id: "r308", cliente: "DM CONTEMPORANEO LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório analítico IXC (ID título 8321, cliente ID 327)", vencimento: "2026-09-10", valor: 347.0, status: "recebido", recebimento: "2026-09-08" },
@@ -3672,7 +3680,7 @@ export const connectData: ClientFinanceData = {
     { id: "r1493", cliente: "BORBA MOVEIS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 5187)", vencimento: "2026-11-25", valor: 585.0, status: "recebido", recebimento: "2026-11-24" },
     { id: "r1494", cliente: "DR STORE LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT E-COMMERCE", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 5418)", vencimento: "2026-11-25", valor: 347.0, status: "recebido", recebimento: "2026-11-24" },
     { id: "r1495", cliente: "ENCONTRO DE PILATES LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 7521)", vencimento: "2026-11-15", valor: 150.0, status: "recebido", recebimento: "2026-11-24" },
-    { id: "r1496", cliente: "GMF ADVOGADOS - GALVAO", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10081)", vencimento: "2026-11-25", valor: 350.0, status: "recebido", recebimento: "2026-11-24" },
+    { id: "r1496", cliente: "GMF ADVOGADOS - GALVAO", categoria: "Certificado Digital", classificacao: "CERTIFICADO DIGITAL", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10081)", vencimento: "2026-11-25", valor: 350.0, status: "recebido", recebimento: "2026-11-24" },
     { id: "r1497", cliente: "COOPEVALE COOPERATIVA MISTA DOS PEQUENOS PRODUTORES E PESCADORES DO VALE DO CAPIBARIBE", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 1378)", vencimento: "2026-11-25", valor: 500.0, status: "recebido", recebimento: "2026-11-25" },
     { id: "r1498", cliente: "HACO EMPREENDIMENTOS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 2173)", vencimento: "2026-11-25", valor: 370.0, status: "recebido", recebimento: "2026-11-25" },
     { id: "r1499", cliente: "JOAO BENTO RODRIGUES NETO", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 2421)", vencimento: "2026-11-25", valor: 300.0, status: "recebido", recebimento: "2026-11-25" },
