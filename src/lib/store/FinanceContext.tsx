@@ -85,6 +85,12 @@ type FinanceContextValue = FinanceState &
     | "canaisComissaoDestacada"
   > & {
   client: Client;
+  // Ver ClientFinanceData.anoDre — mesmos payables/receivables de sempre, só restritos ao ano do
+  // DRE quando o cliente tiver mais de um ano de dados (ex.: Connect). Use nessas em qualquer
+  // cálculo mês-a-mês (DRE de Caixa, Detalhamento por mês, margem/ponto de equilíbrio) em vez de
+  // "payables"/"receivables" puros — que continuam com todos os anos, pra Contas a Pagar/Receber.
+  payablesDre: Payable[];
+  receivablesDre: Receivable[];
   fluxoDiario: { dia: string; saldo: number }[];
   addPayable: (entries: Payable[]) => void;
   addReceivable: (entries: Receivable[]) => void;
@@ -305,25 +311,37 @@ export function FinanceProvider({ client, children }: { client: Client; children
     ]
   );
 
+  // Ver ClientFinanceData.anoDre: enquanto o sistema não tem seletor de ano, DRE/Fluxo de Caixa
+  // ficam restritos a esse ano (quando configurado) pra não misturar meses de anos diferentes no
+  // mesmo agrupamento — as telas de Contas a Pagar/Receber continuam mostrando tudo normalmente.
+  const payablesDre = useMemo(
+    () => (seed.anoDre ? state.payables.filter((p) => p.vencimento.startsWith(seed.anoDre!)) : state.payables),
+    [state.payables, seed.anoDre]
+  );
+  const receivablesDre = useMemo(
+    () => (seed.anoDre ? state.receivables.filter((r) => r.vencimento.startsWith(seed.anoDre!)) : state.receivables),
+    [state.receivables, seed.anoDre]
+  );
+
   const summary = useMemo(
     () =>
       computeFinanceSummary(
-        state.payables,
-        state.receivables,
+        payablesDre,
+        receivablesDre,
         state.categoriasPagar,
         seed.deducoesManuais,
         seed.cmvManual,
         dreConfig
       ),
-    [state.payables, state.receivables, state.categoriasPagar, seed.deducoesManuais, seed.cmvManual, dreConfig]
+    [payablesDre, receivablesDre, state.categoriasPagar, seed.deducoesManuais, seed.cmvManual, dreConfig]
   );
   const contasPagarKpis = useMemo(() => computeContasPagarKpis(state.payables), [state.payables]);
   const contasReceberKpis = useMemo(() => computeContasReceberKpis(state.receivables), [state.receivables]);
   // Fluxo de Caixa é por regime de caixa (recebimento/pagamento efetivo) — recalculado a partir
   // dos lançamentos reais (inclusive os que a conciliação bancária cria), não do seed estático.
   const fluxoCaixa = useMemo(
-    () => computeFluxoCaixa(state.payables, state.receivables, seed.saldoBancarioMensal, summary.dreGrid),
-    [state.payables, state.receivables, seed.saldoBancarioMensal, summary.dreGrid]
+    () => computeFluxoCaixa(payablesDre, receivablesDre, seed.saldoBancarioMensal, summary.dreGrid),
+    [payablesDre, receivablesDre, seed.saldoBancarioMensal, summary.dreGrid]
   );
 
   const fluxoDiario = useMemo(() => {
@@ -336,6 +354,8 @@ export function FinanceProvider({ client, children }: { client: Client; children
 
   const value: FinanceContextValue = {
     ...state,
+    payablesDre,
+    receivablesDre,
     client,
     fluxoCaixaPeriodo: fluxoCaixa.fluxoCaixaPeriodo,
     fluxoCaixaKpis: fluxoCaixa.fluxoCaixaKpis,

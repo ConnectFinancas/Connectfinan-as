@@ -20,16 +20,21 @@ export function obterResumoCliente(slug: string) {
     canaisComissaoDestacada: seed.canaisComissaoDestacada,
   };
 
+  // Ver ClientFinanceData.anoDre — mesma restrição de ano aplicada na tela (FinanceContext.tsx),
+  // pra essa API continuar espelhando exatamente o que o cliente vê.
+  const payablesDre = seed.anoDre ? seed.seedPayables.filter((p) => p.vencimento.startsWith(seed.anoDre!)) : seed.seedPayables;
+  const receivablesDre = seed.anoDre ? seed.seedReceivables.filter((r) => r.vencimento.startsWith(seed.anoDre!)) : seed.seedReceivables;
+
   const summary = computeFinanceSummary(
-    seed.seedPayables,
-    seed.seedReceivables,
+    payablesDre,
+    receivablesDre,
     seed.seedCategoriasPagar,
     seed.deducoesManuais,
     seed.cmvManual,
     dreConfig
   );
 
-  const fluxoCaixa = computeFluxoCaixa(seed.seedPayables, seed.seedReceivables, seed.saldoBancarioMensal, summary.dreGrid);
+  const fluxoCaixa = computeFluxoCaixa(payablesDre, receivablesDre, seed.saldoBancarioMensal, summary.dreGrid);
 
   return { client, seed, summary, fluxoCaixa };
 }

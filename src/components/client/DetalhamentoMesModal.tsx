@@ -18,15 +18,18 @@ function ultimoMesComMovimento(payables: { vencimento: string }[]): number {
 
 export function DetalhamentoMesModal({ onClose }: { onClose: () => void }) {
   const finance = useFinance();
-  const [mesIndex, setMesIndex] = useState(() => ultimoMesComMovimento(finance.payables));
+  // Ver ClientFinanceData.anoDre — usa payablesDre (restrito ao ano do DRE quando configurado)
+  // pra esse detalhamento mensal não misturar meses de anos diferentes (ex.: Connect com 2026 e
+  // 2027), igual ao grid principal do DRE.
+  const [mesIndex, setMesIndex] = useState(() => ultimoMesComMovimento(finance.payablesDre));
   const [classAberta, setClassAberta] = useState<string | null>(null);
   const [categoriaAberta, setCategoriaAberta] = useState<string | null>(null);
 
   const detalhamento = useMemo(
-    () => computeDetalhamentoMes(finance.payables, finance.categoriasPagar, mesIndex),
-    [finance.payables, finance.categoriasPagar, mesIndex]
+    () => computeDetalhamentoMes(finance.payablesDre, finance.categoriasPagar, mesIndex),
+    [finance.payablesDre, finance.categoriasPagar, mesIndex]
   );
-  const fornecedores = useMemo(() => computePagamentosFornecedores(finance.payables, mesIndex), [finance.payables, mesIndex]);
+  const fornecedores = useMemo(() => computePagamentosFornecedores(finance.payablesDre, mesIndex), [finance.payablesDre, mesIndex]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-4 pt-10 sm:pt-16">

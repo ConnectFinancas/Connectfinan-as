@@ -84,8 +84,11 @@ function formatPct(pct: number | null) {
 export default function FaturamentoDrePage() {
   const {
     summary,
-    payables,
-    receivables,
+    // Ver ClientFinanceData.anoDre — payablesDre/receivablesDre (não payables/receivables puros)
+    // pra todo drill-down do DRE (categoriaRowsFor, classTotals, receita por forma/classificação)
+    // ficar consistente com o grid principal (já restrito a um único ano quando configurado).
+    payablesDre: payables,
+    receivablesDre: receivables,
     marketplaceManual,
     classificacoesNoCmv,
     cmvManualPorEmpresa,

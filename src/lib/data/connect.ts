@@ -1917,6 +1917,11 @@ export const connectData: ClientFinanceData = {
   //   relatório real de dezembro — não duplicados na provisão do resto do mês, só voltam a partir
   //   de janeiro/2027.
   dataVersion: 13,
+  // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
+  // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
+  // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
+  // agrupamento mensal do DRE até o sistema ganhar suporte a troca de ano.
+  anoDre: "2026",
   deducoesManuais: {
     impostos: 0,
     inadimplencia: 0,
