@@ -159,7 +159,7 @@ export const connectClientes: ConnectCliente[] = [
   { idIxc: "140", nome: "ALLDO PEREIRA SOARES FERNANDES", cnpjCpf: "34.295.383/0001-94", email: "contato@conectnetfibra.com.br", grupo: "Connect Matriz" },
   { idIxc: "141", nome: "ALLDO CONECTNET FIBRA LTDA", cnpjCpf: "59.283.166/0001-05", email: "contato@conectnetfibra.com.br", grupo: "Connect Matriz" },
   { idIxc: "142", nome: "KIOSK COMERCIO DE PADARIA E CONFEITARIA LTDA", cnpjCpf: "59.265.859/0001-75", email: "kiosk@gmail.com", grupo: "Connect Matriz" },
-  { idIxc: "143", nome: "VITORIA INFORMA LTDA", cnpjCpf: "58.818.403/0001-22", email: "vitoriainformablog@gmail.com" },
+  { idIxc: "143", nome: "VITORIA INFORMA LTDA", cnpjCpf: "58.818.403/0001-22", email: "vitoriainformablog@gmail.com", grupo: "Connect Matriz" },
   { idIxc: "144", nome: "Y E G RACOES LTDA", cnpjCpf: "44.790.311/0001-77", email: "ygracoes@gmail.com" },
   { idIxc: "145", nome: "JULIO CESAR SANTANA DE OLIVEIRA E CIA LTDA", cnpjCpf: "09.025.744/0001-35", email: "j.c.s.oliveira5@hotmail.com", grupo: "Connect Matriz" },
   { idIxc: "146", nome: "ATHIRSON DOS SANTOS ANDRADE", cnpjCpf: "64.400.451/0001-07", email: "athirson@gmail.com", grupo: "Connect E-commerce" },
