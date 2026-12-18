@@ -1004,7 +1004,7 @@ const connectPayables3: Payable[] = [
   { id: "cs959", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Notebook Colaborador", classificacao: "INVESTIMENTO", vencimento: "2026-11-23", valor: 226.63, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS (MERCADOLIVRE*MUNDIMO 03/10 CURITIBA)" },
   { id: "cs960", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Material de Escritório", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-11-23", valor: 261.55, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS (JIM.COM* 34760696 MA 02/02 RECIFE — equipamentos de informática)" },
   { id: "cs961", favorecido: "ALEXANDRO NEVES", categoria: "Manutenção de Veículos", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-11-24", valor: 80, status: "pago", pagamento: "2026-11-24", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS (REEMBOLSO Alexandre — câmara de ar para moto)" },
-  { id: "cs962", favorecido: "RENATA RODRIGUES", categoria: "Despesas Eventuais", classificacao: "DESPESAS EVENTUAIS", vencimento: "2026-11-26", valor: 10, status: "pago", pagamento: "2026-11-26", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS" },
+  { id: "cs962", favorecido: "RENATA RODRIGUES", categoria: "Despesas Eventuais", classificacao: "DESPESAS EVENTUAIS", vencimento: "2026-11-26", valor: 10, status: "pago", pagamento: "2026-11-26", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS (Uber)" },
   { id: "cs963", favorecido: "RECEITA FEDERAL", categoria: "RCA's DAG", classificacao: "CMV", vencimento: "2026-11-23", valor: 1687.55, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 760 IMPOSTOS SOBRE SERVIÇOS — confirmado pelo Ewerton como RCA's DAG (CMV), pode ter ajuste em outros meses" },
   { id: "cs964", favorecido: "RECEITA FEDERAL", categoria: "RCA's DAG", classificacao: "CMV", vencimento: "2026-11-23", valor: 3862.71, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 760 IMPOSTOS SOBRE SERVIÇOS — confirmado pelo Ewerton como RCA's DAG (CMV), pode ter ajuste em outros meses" },
   { id: "cs965", favorecido: "CAIXA ECONOMICA FEDERAL", categoria: "RCA's DAG", classificacao: "CMV", vencimento: "2026-11-23", valor: 841.88, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 760 IMPOSTOS SOBRE SERVIÇOS — confirmado pelo Ewerton como RCA's DAG (CMV), pode ter ajuste em outros meses" },
@@ -2063,7 +2063,10 @@ export const connectData: ClientFinanceData = {
   // Investimento/"Notebook Colaborador" também.
   // Bump 34 → 35: cs960 (R$261,55, JIM.COM, nov) é equipamentos de informática — vira "Material
   // de Escritório"/DESPESAS ADMINISTRATIVAS, observação anotada na descrição.
-  dataVersion: 35,
+  // Bump 35 → 36: cs962 (R$10,00, Renata Rodrigues) é Uber — confirmado que fica mesmo em
+  // "Despesas Eventuais", observação anotada na descrição. Fecha a identificação completa do
+  // filtro "EVENTUAIS" de out-nov/2026 (32 lançamentos).
+  dataVersion: 36,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
   // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
