@@ -2158,7 +2158,10 @@ export const connectData: ClientFinanceData = {
   // Camargos Santana aparecem com 2 títulos de R$60 cada (docs separados) só nesse relatório, mas
   // na base atual esse valor está fundido com o Honorário de novembro num único "ID rec." (60+440)
   // — pendente de confirmação do Ewerton antes de separar.
-  dataVersion: 48,
+  // Bump 48 → 49: a pedido do Ewerton em 18/12/2026, r1488 (Allezza - Prime, R$800) volta a ser
+  // Alteração Contratual — confirmado pelo Ewerton, apesar de aparecer no relatório de Endereço
+  // Fiscal/BPO Financeiro junto dos outros clientes de BPO.
+  dataVersion: 49,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
   // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
@@ -3704,7 +3707,7 @@ export const connectData: ClientFinanceData = {
     { id: "r1485", cliente: "HABITAR IMOVEIS E ARQUITETURA LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 9845)", vencimento: "2026-11-20", valor: 347.0, status: "recebido", recebimento: "2026-11-23" },
     { id: "r1486", cliente: "FAX TRANSPORTES E ARMAZENAGEM LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 9962)", vencimento: "2026-11-20", valor: 297.0, status: "recebido", recebimento: "2026-11-23" },
     { id: "r1487", cliente: "ALAVANCAGEM DIGITAL LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10017)", vencimento: "2026-11-25", valor: 262.73, status: "recebido", recebimento: "2026-11-23" },
-    { id: "r1488", cliente: "ALLEZZA - PRIME LTDA", categoria: "BPO Financeiro", classificacao: "BPO FINANCEIRO", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10064) — confirmado como BPO Financeiro pelo relatório de recebimentos de Endereço Fiscal/BPO Financeiro (18/12/2026), junto com MJ Prime, Villena, Miranda e Store Pluss", vencimento: "2026-11-19", valor: 800.0, status: "recebido", recebimento: "2026-11-23" },
+    { id: "r1488", cliente: "ALLEZZA - PRIME LTDA", categoria: "Alteração Contratual", classificacao: "ALTERAÇÃO CONTRATUAL", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10064) — confirmado pelo Ewerton como Alteração Contratual (apesar de aparecer no relatório de Endereço Fiscal/BPO Financeiro)", vencimento: "2026-11-19", valor: 800.0, status: "recebido", recebimento: "2026-11-23" },
     { id: "r1489", cliente: "JOHN LESLIE LTDA", categoria: "Certificado Digital", classificacao: "CERTIFICADO DIGITAL", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10082)", vencimento: "2026-11-23", valor: 200.0, status: "recebido", recebimento: "2026-11-23" },
     { id: "r1490", cliente: "RAFAEL M COSTA MOTOPECAS", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 1464)", vencimento: "2026-11-15", valor: 153.40, status: "recebido", recebimento: "2026-11-24" },
     { id: "r1491", cliente: "U65 SERVICOS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 5078)", vencimento: "2026-11-20", valor: 297.0, status: "recebido", recebimento: "2026-11-24" },
