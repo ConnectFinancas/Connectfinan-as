@@ -1847,7 +1847,8 @@ export const connectData: ClientFinanceData = {
   //   (R$797), Thiago Bike (R$1.621, jul/ago), Miranda Cavalcanti de Andrade — MJ Shoes (R$1.500).
   // - Endereço Fiscal (novo classificacao "ENDEREÇO FISCAL"): Vitoria Informa (R$60), TGPRS (R$80).
   // - Certificado Digital (fora da faixa R$197-200 de costume, confirmado pelo Ewerton): Mary V
-  //   Souto Gomes (R$149), G5 Construtora (R$80).
+  //   Souto Gomes (R$149), G5 Construtora (R$80), Alisson Ramos Marinho (R$147, set/2026 —
+  //   confirmado pelo Ewerton em 18/12/2026).
   // - Alteração Contratual: V de Souza P Mesquita (R$4.125), RS Moda Feminina (R$350/R$250/R$250),
   //   Roberto de Medeiros (R$700), Mary V Souto Gomes (R$850), Lualu (R$1.650), LBW Esportes/Graos/
   //   Servicos e Treinamentos/Store (R$405,25 ou R$405,20 — todos os lançamentos das 4 empresas
