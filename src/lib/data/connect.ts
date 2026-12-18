@@ -1935,7 +1935,13 @@ export const connectData: ClientFinanceData = {
   // Mesquita" (citado como sócio do e-commerce) nunca aparece como favorecido em Contas a Pagar da
   // Connect — conferir se os repasses a ele saem de outra empresa/conta. "Alterações Contratuais"
   // ainda sem favorecido definido pelo Ewerton.
-  dataVersion: 14,
+  // Bump 14 → 15: adicionados 17 títulos de novembro/2026 (Contas a Receber) que faltavam do
+  // sistema porque o relatório original de novembro (Recebimentos) só lista o que já tinha baixa
+  // — ids r1574-r1590, a partir do "Relatório de contas à receber (Analítico)" de 18/12/2026 (16
+  // ainda em aberto hoje, R$7.580,00, viram "pendente") e do "Relatório de Recebimentos" 01-17/12
+  // (1 pago com atraso em dezembro, M P Amancio Silva R$306,40 c/ juros). Corrige a inadimplência
+  // de novembro, que estava subestimada por falta desses títulos — pedido do Ewerton em 18/12/2026.
+  dataVersion: 15,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
   // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
@@ -3570,6 +3576,28 @@ export const connectData: ClientFinanceData = {
     { id: "r1571", cliente: "MF AREIAS E PEDRAS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10127)", vencimento: "2026-11-20", valor: 856.0, status: "recebido", recebimento: "2026-12-04" },
     { id: "r1572", cliente: "MF AREIAS E PEDRAS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10128)", vencimento: "2026-11-10", valor: 1810.0, status: "recebido", recebimento: "2026-12-04" },
     { id: "r1573", cliente: "THIAGO BIKE COMERCIO BICICLETAS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT BIKE", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 2688)", vencimento: "2026-11-25", valor: 997.0, status: "recebido", recebimento: "2026-12-10" },
+    // Títulos de novembro/2026 que o relatório de Recebimentos original não trazia (só lista o que
+    // foi pago) — adicionados a partir do "Relatório de contas à receber (Analítico)" de 18/12/2026
+    // (ainda em aberto hoje) e do "Relatório de Recebimentos" de 01-17/12/2026 (pagos com atraso em
+    // dezembro), pra inadimplência de novembro refletir o fechamento real do mês, não só quem já
+    // tinha baixa registrada. Categoria/classificação herdada do histórico mais recente do cliente.
+    { id: "r1574", cliente: "AGENCIA PRADO LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 6735) — ainda não recebido", vencimento: "2026-11-25", valor: 247.0, status: "pendente" },
+    { id: "r1575", cliente: "D E F REFRIGERACAO AUTOMOTIVA LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 9534) — ainda não recebido", vencimento: "2026-11-20", valor: 247.0, status: "pendente" },
+    { id: "r1576", cliente: "FORTE BIKE PECAS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT BIKE", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 2701) — ainda não recebido", vencimento: "2026-11-25", valor: 1997.0, status: "pendente" },
+    { id: "r1577", cliente: "GENESIOS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 1629) — ainda não recebido", vencimento: "2026-11-15", valor: 200.0, status: "pendente" },
+    { id: "r1578", cliente: "JA DOS SANTOS SERVICOS AUTOMOTIVOS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 10078) — ainda não recebido", vencimento: "2026-11-20", valor: 500.0, status: "pendente" },
+    { id: "r1579", cliente: "JULIANA NUNES DO NASCIMENTO", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT E-COMMERCE", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 9083) — ainda não recebido", vencimento: "2026-11-10", valor: 150.0, status: "pendente" },
+    { id: "r1580", cliente: "MWA MANUTENCOES E EQUIPAMENTOS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 8619) — ainda não recebido", vencimento: "2026-11-25", valor: 1621.0, status: "pendente" },
+    { id: "r1581", cliente: "UB BUSINESS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 2446) — ainda não recebido", vencimento: "2026-11-25", valor: 397.0, status: "pendente" },
+    { id: "r1582", cliente: "SR DE SA CONFECCAO E FACCAO", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 7437) — ainda não recebido", vencimento: "2026-11-05", valor: 397.0, status: "pendente" },
+    { id: "r1583", cliente: "UNIC ASSISTENCIA TECNICA E REPAROS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 10095) — ainda não recebido — sem histórico anterior, classificado como Honorários - Connect Soluções por padrão", vencimento: "2026-11-30", valor: 650.0, status: "pendente" },
+    { id: "r1584", cliente: "TRIADE DIGITAL MARKETING LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 1042) — ainda não recebido", vencimento: "2026-11-20", valor: 200.0, status: "pendente" },
+    { id: "r1585", cliente: "VITORIA INFORMA LTDA", categoria: "Endereço Fiscal", classificacao: "ENDEREÇO FISCAL", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 9314) — ainda não recebido", vencimento: "2026-11-20", valor: 60.0, status: "pendente" },
+    { id: "r1586", cliente: "VITORIA INFORMA LTDA", categoria: "Vendas de Sistemas", classificacao: "VENDAS DE SISTEMAS", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 9320) — ainda não recebido", vencimento: "2026-11-20", valor: 320.0, status: "pendente" },
+    { id: "r1587", cliente: "ATHIRSON DOS SANTOS ANDRADE", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT E-COMMERCE", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 5114) — ainda não recebido", vencimento: "2026-11-10", valor: 97.0, status: "pendente" },
+    { id: "r1588", cliente: "UNIC ACESSORIOS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 9940) — ainda não recebido", vencimento: "2026-11-20", valor: 347.0, status: "pendente" },
+    { id: "r1589", cliente: "LOJA ESSENCE LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de contas à receber Analítico IXC (ID título 8983) — saldo residual: baixado parcial de R$150,00 (já lançado em r1388), restam R$350,00 ainda não recebidos", vencimento: "2026-11-15", valor: 350.0, status: "pendente" },
+    { id: "r1590", cliente: "M P AMANCIO SILVA LABORATORIOS CLINICA MEDICA LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de Recebimentos IXC (ID rec. 7113) — recebido com atraso em dezembro (valor com acréscimo de R$9,40 por juros)", vencimento: "2026-11-10", valor: 306.4, status: "recebido", recebimento: "2026-12-15" },
   ],
 
   seedPayables: connectPayables,
