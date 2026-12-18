@@ -2141,7 +2141,9 @@ export const connectData: ClientFinanceData = {
   // em Vendas de Sistemas, mas é Honorário mesmo. r1242 (jul), r1244 (ago), r1246 (set), r1249
   // (out) e r1586 (nov) viram "HONORÁRIOS - CONNECT SOLUÇÕES" (Endereço Fiscal, R$60/mês, segue
   // sem alteração). Grupo da cliente em connect-clientes.ts definido como "Connect Matriz".
-  dataVersion: 46,
+  // Bump 46 → 47: a pedido do Ewerton em 18/12/2026, excluído r1561 (VENDA AVULSA, R$8.500,00,
+  // Serviços Extras, 30/11/2026) — confirmado pelo Ewerton que não é um recebimento real.
+  dataVersion: 47,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
   // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
@@ -3759,7 +3761,6 @@ export const connectData: ClientFinanceData = {
     { id: "r1558", cliente: "MARY V SOUTO GOMES - PRODUTOS OPTICOS", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 9866)", vencimento: "2026-11-25", valor: 297.0, status: "recebido", recebimento: "2026-11-30" },
     { id: "r1559", cliente: "DYNAMUS COMERCIO DE JOIAS LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 9878)", vencimento: "2026-11-30", valor: 800.0, status: "recebido", recebimento: "2026-11-30" },
     { id: "r1560", cliente: "M4 OPERADOR LOGISTICO PREP CENTER", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10107)", vencimento: "2026-11-30", valor: 273.70, status: "recebido", recebimento: "2026-11-30" },
-    { id: "r1561", cliente: "VENDA AVULSA", categoria: "Serviços Extras", classificacao: "SERVIÇOS EXTRAS", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 10108)", vencimento: "2026-11-30", valor: 8500.0, status: "recebido", recebimento: "2026-11-30" },
     { id: "r1562", cliente: "ROBERTO DE MEDEIROS GUIMARAES NETO POUSADA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 9675)", vencimento: "2026-11-20", valor: 150.0, status: "recebido", recebimento: "2026-12-01" },
     { id: "r1563", cliente: "VIEIRA LOG LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 9853)", vencimento: "2026-11-20", valor: 406.39, status: "recebido", recebimento: "2026-12-01" },
     { id: "r1564", cliente: "BIO MOVE SHOP LTDA", categoria: "Honorários", classificacao: "HONORÁRIOS - CONNECT SOLUÇÕES", descricao: "Contas a receber — relatório de recebimentos IXC (ID rec. 6640)", vencimento: "2026-11-10", valor: 267.0, status: "recebido", recebimento: "2026-12-02" },
