@@ -83,6 +83,7 @@ type FinanceContextValue = FinanceState &
     | "excecoesPontoEquilibrio"
     | "recuperacaoInadimplenciaFluxoCaixa"
     | "canaisComissaoDestacada"
+    | "linhasDestaqueDre"
   > & {
   client: Client;
   // Ver ClientFinanceData.anoDre — mesmos payables/receivables de sempre, só restritos ao ano do
@@ -376,6 +377,7 @@ export function FinanceProvider({ client, children }: { client: Client; children
     excecoesPontoEquilibrio: seed.excecoesPontoEquilibrio,
     recuperacaoInadimplenciaFluxoCaixa: seed.recuperacaoInadimplenciaFluxoCaixa,
     canaisComissaoDestacada: seed.canaisComissaoDestacada,
+    linhasDestaqueDre: seed.linhasDestaqueDre,
     addPayable,
     addReceivable,
     markPago,

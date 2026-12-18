@@ -52,11 +52,12 @@ function classTotals(payables: Payable[], classificacao: string) {
 
 function categoriaRowsFor(
   payables: Payable[],
-  classificacao: string,
+  classificacao: string | string[],
   categoriasForaDoDre: { classificacao: string; categoria: string }[] = []
 ) {
+  const classificacoes = Array.isArray(classificacao) ? new Set(classificacao) : new Set([classificacao]);
   const fora = new Set(categoriasForaDoDre.map((c) => `${c.classificacao}|${c.categoria}`));
-  const items = payables.filter((p) => p.classificacao === classificacao && !fora.has(`${p.classificacao}|${p.categoria}`));
+  const items = payables.filter((p) => classificacoes.has(p.classificacao) && !fora.has(`${p.classificacao}|${p.categoria}`));
   const byCategoria = new Map<string, Payable[]>();
   for (const p of items) {
     if (!byCategoria.has(p.categoria)) byCategoria.set(p.categoria, []);
@@ -95,8 +96,18 @@ export default function FaturamentoDrePage() {
     cmvManualPorEmpresa,
     categoriasForaDoDre,
     canaisComissaoDestacada,
+    linhasDestaqueDre,
     client,
   } = useFinance();
+  // Linhas de destaque que vêm direto de uma lista de classificações de Contas a Pagar (ex.:
+  // "Investimentos", "Impostos") abrem igual a uma classificação comum — categoria a categoria,
+  // com os lançamentos de cada uma. As baseadas em outra coisa (grupo, marketplace, inadimplência
+  // por recebíveis) não entram aqui, cada uma já tem seu próprio jeito de abrir.
+  const destaqueClassificacoesPorRotulo = new Map(
+    (linhasDestaqueDre ?? [])
+      .filter((l) => !l.grupo && l.classificacoes && l.classificacoes.length > 0)
+      .map((l) => [l.rotulo, l.classificacoes!])
+  );
   const { anoCorrente, faturamentoKpis, monthlyFinancials, receitaPorServico, dreGrid } = summary;
   const [detalhamentoAberto, setDetalhamentoAberto] = useState(false);
   const [classAberta, setClassAberta] = useState<string | null>(null);
@@ -456,9 +467,11 @@ export default function FaturamentoDrePage() {
                 const isComissaoRow = row.label === "(-) Comissões de Marketplace";
                 const isCmvRow = row.label === "(-) CMV";
                 const isGrupoDestaqueRow = !!row.children && row.children.length > 0;
+                const destaqueClassificacoes = !isGrupoDestaqueRow ? destaqueClassificacoesPorRotulo.get(row.label) : undefined;
+                const isDestaqueRow = !!destaqueClassificacoes;
                 const isClassRow =
                   !!row.expandable && !row.isHeader && !row.isSubtotal && !row.isTotal && !isComissaoRow && !isCmvRow && !isReceitaRow && !isGrupoDestaqueRow;
-                const isExpandableRow = (isClassRow || isComissaoRow || isCmvRow || isReceitaRow || isGrupoDestaqueRow) && !!row.expandable;
+                const isExpandableRow = isDestaqueRow || ((isClassRow || isComissaoRow || isCmvRow || isReceitaRow || isGrupoDestaqueRow) && !!row.expandable);
                 const isOpen = isExpandableRow && classAberta === row.label;
                 const rowColor = row.isSubtotal
                   ? "text-brand-900"
@@ -481,7 +494,7 @@ export default function FaturamentoDrePage() {
                         }`}
                       >
                         <span className="inline-flex items-center gap-1">
-                          {row.expandable && (
+                          {(row.expandable || isDestaqueRow) && (
                             <ChevronRight size={12} className={`text-faint transition-transform ${isOpen ? "rotate-90" : ""}`} />
                           )}
                           {row.label}
@@ -651,6 +664,73 @@ export default function FaturamentoDrePage() {
                         const catKey = `${row.label}|${catRow.categoria}`;
                         const catOpen = categoriaAberta === catKey;
                         const catPct = pctValorAGastar(catRow);
+                        return (
+                          <Fragment key={catKey}>
+                            <tr
+                              onClick={() => setCategoriaAberta(catOpen ? null : catKey)}
+                              className="cursor-pointer border-b border-border-subtle bg-surface/60 hover:bg-surface-muted/60"
+                            >
+                              <td className="py-2 pl-9 pr-3 whitespace-nowrap sticky left-0 bg-surface text-xs text-muted">
+                                <span className="inline-flex items-center gap-1">
+                                  <ChevronRight size={11} className={`text-faint transition-transform ${catOpen ? "rotate-90" : ""}`} />
+                                  {catRow.categoria}
+                                </span>
+                              </td>
+                              {mesesExibidos.map((i) => {
+                                const mostraSeta = mesFiltro !== null && mesFiltro > 0;
+                                const valorAnterior = mostraSeta ? catRow.values[mesFiltro! - 1] : null;
+                                return (
+                                  <td key={i} className="py-2 px-3 text-right text-xs tabular-nums text-muted whitespace-nowrap">
+                                    <span className="inline-flex items-center justify-end gap-1.5">
+                                      {mostraSeta && valorAnterior !== null && (
+                                        <SetaVariacao atual={catRow.values[i]} anterior={valorAnterior} invertido={false} size={13} />
+                                      )}
+                                      {formatCurrencyPrecise(catRow.values[i])}
+                                    </span>
+                                  </td>
+                                );
+                              })}
+                              {mesFiltro === null && (
+                                <td className="py-2 pl-3 pr-3 text-right text-xs font-medium tabular-nums text-muted whitespace-nowrap">
+                                  {formatCurrencyPrecise(catRow.acumulado)}
+                                </td>
+                              )}
+                              <td className="py-2 pl-3 pr-5 text-right text-xs font-medium tabular-nums text-brand-700 whitespace-nowrap">
+                                {formatPct(catPct)}
+                              </td>
+                            </tr>
+                            {catOpen && (
+                              <tr className="border-b border-border-subtle bg-surface-muted/60">
+                                <td colSpan={colSpanTotal} className="py-2 pl-14 pr-5">
+                                  <div className="flex max-w-2xl flex-col gap-1">
+                                    {catRow.lancamentos
+                                      .filter((l) => mesFiltro === null || new Date(l.vencimento + "T00:00:00").getMonth() === mesFiltro)
+                                      .map((l) => (
+                                        <div key={l.id} className="flex items-center gap-3 text-[11px] text-faint">
+                                          <span className="w-16 shrink-0">{formatDateBR(l.vencimento)}</span>
+                                          <span className="flex-1 truncate">
+                                            {l.favorecido !== "—" ? `${l.favorecido} — ` : ""}
+                                            {l.descricao}
+                                          </span>
+                                          <span className="w-28 shrink-0 text-right tabular-nums">{formatCurrencyPrecise(l.valor)}</span>
+                                        </div>
+                                      ))}
+                                    {catRow.lancamentos.filter(
+                                      (l) => mesFiltro === null || new Date(l.vencimento + "T00:00:00").getMonth() === mesFiltro
+                                    ).length === 0 && <p className="text-[11px] text-faint">Sem lançamentos</p>}
+                                  </div>
+                                </td>
+                              </tr>
+                            )}
+                          </Fragment>
+                        );
+                      })}
+                    {isOpen &&
+                      isDestaqueRow &&
+                      categoriaRowsFor(payables, destaqueClassificacoes!, categoriasForaDoDre).map((catRow) => {
+                        const catKey = `${row.label}|${catRow.categoria}`;
+                        const catOpen = categoriaAberta === catKey;
+                        const catPct = pctReceita(catRow);
                         return (
                           <Fragment key={catKey}>
                             <tr
