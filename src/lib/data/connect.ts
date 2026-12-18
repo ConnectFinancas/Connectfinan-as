@@ -1007,7 +1007,7 @@ const connectPayables3: Payable[] = [
   { id: "cs962", favorecido: "RENATA RODRIGUES", categoria: "Despesas Eventuais", classificacao: "DESPESAS EVENTUAIS", vencimento: "2026-11-26", valor: 10, status: "pago", pagamento: "2026-11-26", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS (Uber)" },
   { id: "cs963", favorecido: "RECEITA FEDERAL", categoria: "RCA's DAG", classificacao: "CMV", vencimento: "2026-11-23", valor: 1687.55, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 760 IMPOSTOS SOBRE SERVIÇOS — confirmado pelo Ewerton como RCA's DAG (CMV), pode ter ajuste em outros meses" },
   { id: "cs964", favorecido: "RECEITA FEDERAL", categoria: "RCA's DAG", classificacao: "CMV", vencimento: "2026-11-23", valor: 3862.71, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 760 IMPOSTOS SOBRE SERVIÇOS — confirmado pelo Ewerton como RCA's DAG (CMV), pode ter ajuste em outros meses" },
-  { id: "cs965", favorecido: "CAIXA ECONOMICA FEDERAL", categoria: "RCA's DAG", classificacao: "CMV", vencimento: "2026-11-23", valor: 841.88, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 760 IMPOSTOS SOBRE SERVIÇOS — confirmado pelo Ewerton como RCA's DAG (CMV), pode ter ajuste em outros meses" },
+  { id: "cs965", favorecido: "CAIXA ECONOMICA FEDERAL", categoria: "RCA's DAG", classificacao: "CMV", vencimento: "2026-11-23", valor: 841.88, status: "pago", pagamento: "2026-11-23", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 760 IMPOSTOS SOBRE SERVIÇOS — confirmado pelo Ewerton como RCA's DAG (CMV); referente ao FGTS rescisório" },
   { id: "cs966", favorecido: "M4 PREP CENTER", categoria: "M4 Logística", classificacao: "INVESTIMENTO", vencimento: "2026-11-04", valor: 606, status: "pago", pagamento: "2026-11-04", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
   { id: "cs967", favorecido: "M4 PREP CENTER", categoria: "M4 Logística", classificacao: "INVESTIMENTO", vencimento: "2026-11-06", valor: 1803, status: "pago", pagamento: "2026-11-06", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
   { id: "cs968", favorecido: "M4 PREP CENTER", categoria: "M4 Logística", classificacao: "INVESTIMENTO", vencimento: "2026-11-06", valor: 416, status: "pago", pagamento: "2026-11-06", descricao: "Contas a pagar de Novembro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
@@ -2175,7 +2175,9 @@ export const connectData: ClientFinanceData = {
   // Notebook Colaborador (cs721, cs959) saem de categorias próprias e entram dentro de "Compra |
   // Ativos Mobilizados" (INVESTIMENTO) — descrição de cs721/cs959 ganhou a tag "Notebook
   // Colaborador" pra manter rastreável. As 2 categorias removidas do catálogo (sem uso restante).
-  dataVersion: 53,
+  // Bump 53 → 54: a pedido do Ewerton em 18/12/2026, cs965 (CAIXA ECONOMICA FEDERAL, R$841,88,
+  // RCA's DAG/CMV, nov) identificado como referente ao FGTS rescisório — anotado na descrição.
+  dataVersion: 54,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
   // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
