@@ -301,7 +301,7 @@ export const connectClientes: ConnectCliente[] = [
   { idIxc: "283", nome: "DISTRIBUIDORA ATACADISTA DE LATARIAS COMLATAS LTDA", cnpjCpf: "30.847.790/0001-06", email: "comlatas@gmail.com", grupo: "Connect Matriz" },
   { idIxc: "284", nome: "RAFAEL SOARES DOS SANTOS", cnpjCpf: "47.762.618/0001-52", email: "rafael@gmail.com", grupo: "Connect Matriz" },
   { idIxc: "285", nome: "OTICAS MARINHO LTDA ALHANDRA", cnpjCpf: "60.821.294/0001-44", email: "marinho@gmail.com", grupo: "Connect Matriz" },
-  { idIxc: "286", nome: "ADVENTURE BIKE LTDA", cnpjCpf: "41.159.230/0001-85", email: "adventure@gmail.com", grupo: "Connect Bike" , obsEmpresa: "CONNECT MATRIZ (NÃO PERTENCE A BIKE)" },
+  { idIxc: "286", nome: "ADVENTURE BIKE LTDA", cnpjCpf: "41.159.230/0001-85", email: "adventure@gmail.com", grupo: "Connect Matriz" , obsEmpresa: "CONNECT MATRIZ (NÃO PERTENCE A BIKE)" },
   { idIxc: "287", nome: "ADVENTURE RACING LTDA", cnpjCpf: "18.243.269/0001-64", email: "adventure@gmail.com", grupo: "Connect Matriz" , obsEmpresa: "CONNECT MATRIZ (NÃO PERTENCE A BIKE)" },
   { idIxc: "288", nome: "ANA ELIZABETE DA CONCEICAO", cnpjCpf: "49.286.930/0001-42", email: "anaeliza@gmail.com" },
   { idIxc: "289", nome: "MIRANDA CAVALCANTI DE ANDRADE LTDA", cnpjCpf: "20.164.663/0001-59", email: "mjshoesoficial@hotmail.com", grupo: "Connect Matriz" , obsEmpresa: "MUDANÇA DO HONORÁRIO APÓS MUDANÇA DO REGIME CASO ACONTEÇA PARA 1.621,00" },
