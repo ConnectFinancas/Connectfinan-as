@@ -76,6 +76,25 @@ export function receitaPorClassificacao(receivables: Receivable[]) {
     .sort((a, b) => b.acumulado - a.acumulado);
 }
 
+// Segundo nível do drill-down acima: dentro de uma classificação de receita (ex.: "Alteração
+// Contratual"), abre cliente a cliente — mesma ideia de categoriaRowsFor (despesas), mas por
+// cliente em vez de categoria, com os lançamentos de cada um pra conferir mês a mês.
+export function receitaClientesPorClassificacao(receivables: Receivable[], classificacao: string) {
+  const items = receivables.filter((r) => (r.classificacao?.trim() || "Não classificado") === classificacao);
+  const porCliente = new Map<string, Receivable[]>();
+  for (const r of items) {
+    if (!porCliente.has(r.cliente)) porCliente.set(r.cliente, []);
+    porCliente.get(r.cliente)!.push(r);
+  }
+  return [...porCliente.entries()]
+    .map(([cliente, list]) => {
+      const values = monthTotals(list).map(round2);
+      const acumulado = round2(values.reduce((a, v) => a + v, 0));
+      return { cliente, values, acumulado, lancamentos: [...list].sort((a, b) => a.vencimento.localeCompare(b.vencimento)) };
+    })
+    .sort((a, b) => b.acumulado - a.acumulado);
+}
+
 // Drill-down da linha "(-) Comissões de Marketplace" do DRE: abre em vez de lançamentos (essa
 // linha não vem de Contas a Pagar) o valor de comissão de cada canal, mês a mês.
 export function comissaoMarketplacePorCanal(

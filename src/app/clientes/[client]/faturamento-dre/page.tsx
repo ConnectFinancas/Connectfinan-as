@@ -12,6 +12,7 @@ import {
   cmvMarketplacePorCanal,
   cmvPorEmpresaRows,
   comissaoMarketplacePorCanal,
+  receitaClientesPorClassificacao,
   receitaMarketplacePorCanal,
   receitaPorClassificacao,
   receitaPorFormaRecebimento,
@@ -101,6 +102,10 @@ export default function FaturamentoDrePage() {
   const [classAberta, setClassAberta] = useState<string | null>(null);
   const [categoriaAberta, setCategoriaAberta] = useState<string | null>(null);
   const [cmvSubAberta, setCmvSubAberta] = useState<string | null>(null);
+  // Drill-down de receita por cliente (2º nível, dentro de uma classificação como "Alteração
+  // Contratual") — só usado quando client.temReceitaPorClassificacao (ver receitaClasseExpansivel).
+  const [receitaClasseAberta, setReceitaClasseAberta] = useState<string | null>(null);
+  const [receitaClienteAberto, setReceitaClienteAberto] = useState<string | null>(null);
   // null = ano inteiro (12 colunas); um índice = mostra só aquele mês na tabela e nos
   // detalhamentos (categoria/lançamento).
   const [mesFiltro, setMesFiltro] = useState<number | null>(null);
@@ -115,6 +120,9 @@ export default function FaturamentoDrePage() {
       ? receitaPorClassificacao(receivables).map((r) => ({ key: r.forma, label: r.forma, values: r.values, acumulado: r.acumulado }))
       : receitaPorFormaRecebimento(receivables).map((r) => ({ key: r.forma, label: r.forma, values: r.values, acumulado: r.acumulado }));
   const temReceitaExpandivel = receitaDrillRows.length > 0;
+  // Só a variante por classificação (Connect) tem um 2º nível por cliente — canal de marketplace e
+  // forma de recebimento não são "um cliente", não faz sentido abrir mais um nível ali.
+  const receitaClasseExpansivel = client.temReceitaPorClassificacao;
 
   // Representatividade em %: da RECEITA até "Valor a Gastar"/Lucro Bruto (inclusive), a base é a
   // receita total (100%). Dali pra baixo (despesas), a base vira o próprio Valor a Gastar — assim
@@ -512,24 +520,111 @@ export default function FaturamentoDrePage() {
                     </tr>
                     {isOpen &&
                       isReceitaRow &&
-                      receitaDrillRows.map((canalRow) => (
-                        <tr key={canalRow.key} className="border-b border-border-subtle bg-surface/60">
-                          <td className="py-2 pl-9 pr-3 whitespace-nowrap sticky left-0 bg-surface text-xs text-muted">{canalRow.label}</td>
-                          {mesesExibidos.map((i) => (
-                            <td key={i} className="py-2 px-3 text-right text-xs tabular-nums text-muted whitespace-nowrap">
-                              {formatCurrencyPrecise(canalRow.values[i])}
-                            </td>
-                          ))}
-                          {mesFiltro === null && (
-                            <td className="py-2 pl-3 pr-3 text-right text-xs font-medium tabular-nums text-muted whitespace-nowrap">
-                              {formatCurrencyPrecise(canalRow.acumulado)}
-                            </td>
-                          )}
-                          <td className="py-2 pl-3 pr-5 text-right text-xs font-medium tabular-nums text-brand-700 whitespace-nowrap">
-                            {formatPct(pctReceita(canalRow))}
-                          </td>
-                        </tr>
-                      ))}
+                      receitaDrillRows.map((canalRow) => {
+                        if (!receitaClasseExpansivel) {
+                          return (
+                            <tr key={canalRow.key} className="border-b border-border-subtle bg-surface/60">
+                              <td className="py-2 pl-9 pr-3 whitespace-nowrap sticky left-0 bg-surface text-xs text-muted">{canalRow.label}</td>
+                              {mesesExibidos.map((i) => (
+                                <td key={i} className="py-2 px-3 text-right text-xs tabular-nums text-muted whitespace-nowrap">
+                                  {formatCurrencyPrecise(canalRow.values[i])}
+                                </td>
+                              ))}
+                              {mesFiltro === null && (
+                                <td className="py-2 pl-3 pr-3 text-right text-xs font-medium tabular-nums text-muted whitespace-nowrap">
+                                  {formatCurrencyPrecise(canalRow.acumulado)}
+                                </td>
+                              )}
+                              <td className="py-2 pl-3 pr-5 text-right text-xs font-medium tabular-nums text-brand-700 whitespace-nowrap">
+                                {formatPct(pctReceita(canalRow))}
+                              </td>
+                            </tr>
+                          );
+                        }
+                        const classeOpen = receitaClasseAberta === canalRow.key;
+                        return (
+                          <Fragment key={canalRow.key}>
+                            <tr
+                              onClick={() => setReceitaClasseAberta(classeOpen ? null : canalRow.key)}
+                              className="cursor-pointer border-b border-border-subtle bg-surface/60 hover:bg-surface-muted/60"
+                            >
+                              <td className="py-2 pl-9 pr-3 whitespace-nowrap sticky left-0 bg-surface text-xs text-muted">
+                                <span className="inline-flex items-center gap-1">
+                                  <ChevronRight size={11} className={`text-faint transition-transform ${classeOpen ? "rotate-90" : ""}`} />
+                                  {canalRow.label}
+                                </span>
+                              </td>
+                              {mesesExibidos.map((i) => (
+                                <td key={i} className="py-2 px-3 text-right text-xs tabular-nums text-muted whitespace-nowrap">
+                                  {formatCurrencyPrecise(canalRow.values[i])}
+                                </td>
+                              ))}
+                              {mesFiltro === null && (
+                                <td className="py-2 pl-3 pr-3 text-right text-xs font-medium tabular-nums text-muted whitespace-nowrap">
+                                  {formatCurrencyPrecise(canalRow.acumulado)}
+                                </td>
+                              )}
+                              <td className="py-2 pl-3 pr-5 text-right text-xs font-medium tabular-nums text-brand-700 whitespace-nowrap">
+                                {formatPct(pctReceita(canalRow))}
+                              </td>
+                            </tr>
+                            {classeOpen &&
+                              receitaClientesPorClassificacao(receivables, canalRow.key)
+                                .filter((clienteRow) => mesFiltro === null || clienteRow.values[mesFiltro] !== 0)
+                                .map((clienteRow) => {
+                                  const clienteKey = `${canalRow.key}|${clienteRow.cliente}`;
+                                  const clienteOpen = receitaClienteAberto === clienteKey;
+                                  const clienteLancamentos = clienteRow.lancamentos.filter(
+                                    (l) => mesFiltro === null || new Date(l.vencimento + "T00:00:00").getMonth() === mesFiltro
+                                  );
+                                  return (
+                                    <Fragment key={clienteKey}>
+                                      <tr
+                                        onClick={() => setReceitaClienteAberto(clienteOpen ? null : clienteKey)}
+                                        className="cursor-pointer border-b border-border-subtle bg-surface-muted/60 hover:bg-surface-muted/80"
+                                      >
+                                        <td className="py-2 pl-14 pr-3 whitespace-nowrap sticky left-0 bg-surface text-[11px] text-faint">
+                                          <span className="inline-flex items-center gap-1">
+                                            <ChevronRight size={10} className={`text-faint transition-transform ${clienteOpen ? "rotate-90" : ""}`} />
+                                            {clienteRow.cliente}
+                                          </span>
+                                        </td>
+                                        {mesesExibidos.map((i) => (
+                                          <td key={i} className="py-2 px-3 text-right text-[11px] tabular-nums text-faint whitespace-nowrap">
+                                            {formatCurrencyPrecise(clienteRow.values[i])}
+                                          </td>
+                                        ))}
+                                        {mesFiltro === null && (
+                                          <td className="py-2 pl-3 pr-3 text-right text-[11px] font-medium tabular-nums text-faint whitespace-nowrap">
+                                            {formatCurrencyPrecise(clienteRow.acumulado)}
+                                          </td>
+                                        )}
+                                        <td className="py-2 pl-3 pr-5 text-right text-[11px] font-medium tabular-nums text-brand-700 whitespace-nowrap">
+                                          {formatPct(pctReceita(clienteRow))}
+                                        </td>
+                                      </tr>
+                                      {clienteOpen && (
+                                        <tr className="border-b border-border-subtle bg-surface-muted/80">
+                                          <td colSpan={colSpanTotal} className="py-2 pl-20 pr-5">
+                                            <div className="flex max-w-2xl flex-col gap-1">
+                                              {clienteLancamentos.map((l) => (
+                                                <div key={l.id} className="flex items-center gap-3 text-[11px] text-faint">
+                                                  <span className="w-16 shrink-0">{formatDateBR(l.vencimento)}</span>
+                                                  <span className="flex-1 truncate">{l.descricao}</span>
+                                                  <span className="w-28 shrink-0 text-right tabular-nums">{formatCurrencyPrecise(l.valor)}</span>
+                                                </div>
+                                              ))}
+                                              {clienteLancamentos.length === 0 && <p className="text-[11px] text-faint">Sem lançamentos</p>}
+                                            </div>
+                                          </td>
+                                        </tr>
+                                      )}
+                                    </Fragment>
+                                  );
+                                })}
+                          </Fragment>
+                        );
+                      })}
                     {isOpen &&
                       isGrupoDestaqueRow &&
                       row.children!.map((filha) => (
