@@ -761,9 +761,9 @@ const connectPayables2: Payable[] = [
   { id: "cs717", favorecido: "VICTOR CABRAL DE OLIVEIRA LAGES", categoria: "Despachante", classificacao: "CMV", vencimento: "2026-10-22", valor: 650.0, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 541 SERVIÇO DE TERCEIROS" },
   { id: "cs718", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Despesas Eventuais", classificacao: "DESPESAS EVENTUAIS", vencimento: "2026-10-22", valor: 66.63, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS" },
   { id: "cs719", favorecido: "SICOOB CENTRO NORDESTE", categoria: "M4 Logística", classificacao: "INVESTIMENTO", vencimento: "2026-10-22", valor: 1327.15, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
-  { id: "cs720", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Pró-Labore", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2026-10-22", valor: 285.0, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
-  { id: "cs721", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Pró-Labore", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2026-10-22", valor: 226.63, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
-  { id: "cs722", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Pró-Labore", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2026-10-22", valor: 500.0, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
+  { id: "cs720", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Catho", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-10-22", valor: 285.0, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
+  { id: "cs721", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Notebook Colaborador", classificacao: "INVESTIMENTO", vencimento: "2026-10-22", valor: 226.63, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
+  { id: "cs722", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Implantação Sistema Sittax", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-10-22", valor: 500.0, status: "pago", pagamento: "2026-10-22", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
   { id: "cs723", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Tarifas Bancárias", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2026-10-23", valor: 4.2, status: "pago", pagamento: "2026-10-23", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 240 Despesas com Taxas Bancárias" },
   { id: "cs724", favorecido: "PAULO HENRIQUE MACEDO DE MENDONCA RIBEIRO", categoria: "Repasse Connect Bike (Sócios)", classificacao: "CMV", vencimento: "2026-10-23", valor: 3607.13, status: "pago", pagamento: "2026-10-23", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 332 Despesas Comissões Vendedores" },
   { id: "cs725", favorecido: "HELTON MATHEUS", categoria: "Comissões de Vendas", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2026-10-23", valor: 951.0, status: "pago", pagamento: "2026-10-23", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 332 Despesas Comissões Vendedores" },
@@ -784,7 +784,7 @@ const connectPayables2: Payable[] = [
   { id: "cs740", favorecido: "RM TECNOLOGIA DA INFORMAÇAO LTDA", categoria: "Sistemas", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-10-26", valor: 678.71, status: "pago", pagamento: "2026-10-26", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 532 SISTEMAS" },
   { id: "cs741", favorecido: "S ONE - SISTEMA FINANCEIRO", categoria: "Sistemas", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-10-26", valor: 930.0, status: "pago", pagamento: "2026-10-26", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 532 SISTEMAS" },
   { id: "cs742", favorecido: "SANDRA TAVARES", categoria: "Despesas Eventuais", classificacao: "DESPESAS EVENTUAIS", vencimento: "2026-10-26", valor: 137.6, status: "pago", pagamento: "2026-10-26", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 604 DESPESAS EVENTUAIS" },
-  { id: "cs743", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Pró-Labore", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2026-10-26", valor: 177.91, status: "pago", pagamento: "2026-10-26", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
+  { id: "cs743", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Hospedagem Marcos e Elton", classificacao: "DESPESAS EVENTUAIS", vencimento: "2026-10-26", valor: 177.91, status: "pago", pagamento: "2026-10-26", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 984 PRO-LABORE (RETIRADA DOS SOCIOS)" },
   { id: "cs744", favorecido: "RECEITA FEDERAL", categoria: "Imposto (Simples Nacional)", classificacao: "IMPOSTOS", vencimento: "2026-10-27", valor: 2160.12, status: "pago", pagamento: "2026-10-27", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 214 Despesas com Simples Nacional" },
   { id: "cs745", favorecido: "SICOOB CENTRO NORDESTE", categoria: "Tarifas Bancárias", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2026-10-27", valor: 12.6, status: "pago", pagamento: "2026-10-27", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 240 Despesas com Taxas Bancárias" },
   { id: "cs746", favorecido: "ENDEREÇO FISCAL PEDRAS DE FOGO", categoria: "Aluguel", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-10-27", valor: 65.0, status: "pago", pagamento: "2026-10-27", descricao: "Contas a pagar de Outubro/2026 (Relatório de planejamento analítico, Connect Soluções Contábeis) — cód. 398 Despesas Aluguel salas em geral" },
@@ -1528,19 +1528,6 @@ const connectPayables4: Payable[] = [
   { id: "p456", favorecido: "HOSTGATOR - CONNECT", categoria: "Sistemas", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2027-10-22", valor: 246, status: "pendente", descricao: "Provisão de 10/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — HOSTGATOR - CONNECT (utilização dos e-mails)" },
   { id: "p457", favorecido: "HOSTGATOR - CONNECT", categoria: "Sistemas", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2027-11-22", valor: 246, status: "pendente", descricao: "Provisão de 11/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — HOSTGATOR - CONNECT (utilização dos e-mails)" },
   { id: "p458", favorecido: "HOSTGATOR - CONNECT", categoria: "Sistemas", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2027-12-22", valor: 246, status: "pendente", descricao: "Provisão de 12/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — HOSTGATOR - CONNECT (utilização dos e-mails)" },
-  { id: "p459", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2026-12-22", valor: 5500, status: "pendente", descricao: "Provisão de 12/2026 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p460", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-01-22", valor: 5500, status: "pendente", descricao: "Provisão de 01/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p461", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-02-22", valor: 5500, status: "pendente", descricao: "Provisão de 02/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p462", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-03-22", valor: 5500, status: "pendente", descricao: "Provisão de 03/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p463", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-04-22", valor: 5500, status: "pendente", descricao: "Provisão de 04/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p464", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-05-22", valor: 5500, status: "pendente", descricao: "Provisão de 05/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p465", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-06-22", valor: 5500, status: "pendente", descricao: "Provisão de 06/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p466", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-07-22", valor: 5500, status: "pendente", descricao: "Provisão de 07/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p467", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-08-22", valor: 5500, status: "pendente", descricao: "Provisão de 08/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p468", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-09-22", valor: 5500, status: "pendente", descricao: "Provisão de 09/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p469", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-10-22", valor: 5500, status: "pendente", descricao: "Provisão de 10/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p470", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-11-22", valor: 5500, status: "pendente", descricao: "Provisão de 11/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
-  { id: "p471", favorecido: "CARTÃO CONNECT", categoria: "Cartão de Crédito", classificacao: "DESPESAS FINANCEIRAS", vencimento: "2027-12-22", valor: 5500, status: "pendente", descricao: "Provisão de 12/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — CARTÃO CONNECT" },
   { id: "p472", favorecido: "COMISSÃO HELTON MATHEUS", categoria: "Comissões de Vendas", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2026-12-22", valor: 951, status: "pendente", descricao: "Provisão de 12/2026 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — COMISSÃO HELTON MATHEUS" },
   { id: "p473", favorecido: "COMISSÃO HELTON MATHEUS", categoria: "Comissões de Vendas", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2027-01-22", valor: 951, status: "pendente", descricao: "Provisão de 01/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — COMISSÃO HELTON MATHEUS" },
   { id: "p474", favorecido: "COMISSÃO HELTON MATHEUS", categoria: "Comissões de Vendas", classificacao: "DESPESAS C/ PESSOAS", vencimento: "2027-02-22", valor: 951, status: "pendente", descricao: "Provisão de 02/2027 — \"CONTAS A PAGAR CONNECT TOTAL\" (planilha atualizada pelo Ewerton em 17/12/2026) — COMISSÃO HELTON MATHEUS" },
@@ -2019,7 +2006,15 @@ export const connectData: ClientFinanceData = {
   //   EVENTUAIS/"Despesas Eventuais". As 13 provisões do CARTÃO CONNECT (R$5.500/mês,
   //   recorrente, todas "pendente" — nenhuma paga ainda) ficam como estavam até o Ewerton
   //   confirmar o destino.
-  dataVersion: 25,
+  // Bump 25 → 26: a pedido do Ewerton em 18/12/2026:
+  // - Excluídas as 13 provisões do CARTÃO CONNECT (p459-p471, R$5.500/mês) — removida também a
+  //   categoria "Cartão de Crédito" (sem mais uso) de DESPESAS FINANCEIRAS.
+  // - Os 4 lançamentos SICOOB CENTRO NORDESTE ambíguos de outubro (cód. 984) identificados:
+  //   cs720 (R$285) é Catho, mesmo critério das demais; cs721 (R$226,63) é notebook de
+  //   colaborador — Investimento/"Notebook Colaborador"; cs722 (R$500) é implantação do sistema
+  //   Sittax — DESPESAS ADMINISTRATIVAS/"Implantação Sistema Sittax"; cs743 (R$177,91) é
+  //   hospedagem de Marcos e Elton — DESPESAS EVENTUAIS/"Hospedagem Marcos e Elton".
+  dataVersion: 26,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
   // Ewerton em 18/12/2026); a provisão de 2027 continua em seedPayables, só não entra no
@@ -3725,6 +3720,7 @@ export const connectData: ClientFinanceData = {
         { nome: "Domínio Implantação", padrao: true },
         { nome: "Catho", padrao: true },
         { nome: "Claude (IA) - Marcos", padrao: true },
+        { nome: "Implantação Sistema Sittax", padrao: true },
       ],
     },
     {
@@ -3735,7 +3731,6 @@ export const connectData: ClientFinanceData = {
         { nome: "Tarifas Bancárias", padrao: true },
         { nome: "Tarifas de Maquininhas", padrao: true },
         { nome: "Multas / Taxas", padrao: true },
-        { nome: "Cartão de Crédito", padrao: true },
       ],
     },
     {
@@ -3772,6 +3767,7 @@ export const connectData: ClientFinanceData = {
         { nome: "Manutenção de Equipamentos", padrao: true },
         { nome: "Despesas Eventuais", padrao: true },
         { nome: "Material de Limpeza", padrao: true },
+        { nome: "Hospedagem Marcos e Elton", padrao: true },
       ],
     },
     {
@@ -3786,6 +3782,7 @@ export const connectData: ClientFinanceData = {
         { nome: "Multimix", padrao: true },
         { nome: "Compra de Cadeiras Novas", padrao: true },
         { nome: "Notebook Vinicius", padrao: true },
+        { nome: "Notebook Colaborador", padrao: true },
       ],
     },
     {
