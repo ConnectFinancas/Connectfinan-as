@@ -2187,8 +2187,8 @@ export const connectData: ClientFinanceData = {
   // DESPESAS ADMINISTRATIVAS — mesmo Seguro Empresa RC Profissional que já aparecia certo nas
   // provisões p188-p190/2027 ("última em 03/2027"), estava lançado errado todo mês em que apareceu.
   // cs942 (multa CriativaEdu 3x) só ganhou anotação na descrição, confirmado correto pelo Ewerton.
-  // cs930, cs932-cs937 (multas Simples Nacional "Arthur" de 13/11) ficam pendentes — Ewerton pediu
-  // correção em cs932 (R$394,03) sem especificar o quê; aguardando detalhe para não lançar errado.
+  // cs930, cs932-cs937 (multas Simples Nacional "Arthur" de 13/11) ficam como estavam — Ewerton
+  // confirmou que o "CORRIGIR" em cs932 foi erro de digitação, está tudo correto.
   dataVersion: 55,
   // Ver ClientFinanceData.anoDre — a Connect agora tem lançamentos de 2026 E 2027 (provisão), mas
   // o DRE/Fluxo de Caixa ainda não tem seletor de ano. Restrito a 2026 por enquanto (decisão do
