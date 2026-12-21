@@ -21,3 +21,18 @@ Abra [http://localhost:3000](http://localhost:3000).
 - `src/components/` — componentes de UI e gráficos (recharts)
 
 Para adicionar um novo cliente: cadastre-o em `src/lib/data/clients.ts`, crie um arquivo de dados em `src/lib/data/<cliente>.ts` e replique a estrutura de pastas de `src/app/clientes/m4-logistica/` para `src/app/clientes/<slug>/`.
+
+## Marketplaces (lucro venda a venda)
+
+Aba "Marketplaces" (clientes com `temMarketplaces` em `src/lib/data/clients.ts`): resumo do mês, alertas e lucro de cada venda do TikTok Shop, a partir de planilhas importadas na própria tela.
+
+Para colocar no ar:
+
+1. No SQL Editor do Supabase, rode `supabase/migrations/0004_marketplaces.sql` e depois `0005_marketplaces_telegram.sql`.
+2. Notificações no celular (Telegram, gratuito):
+   - no Telegram, fale com o **@BotFather**, mande `/newbot` e siga os passos; ele devolve um token;
+   - na Vercel (Settings → Environment Variables), crie `TELEGRAM_BOT_TOKEN` com esse token e faça um novo deploy;
+   - na aba Marketplaces do cliente, clique em **Conectar meu Telegram** e siga os 3 passos da tela.
+3. Resumo diário: o `vercel.json` agenda `/api/marketplaces/resumo-diario` todo dia às 08h07 (Brasília). Defina `CRON_SECRET` na Vercel para o cron se autenticar.
+
+Venda nova importada gera notificação (uma por venda até 10; acima disso, um resumo). O mesmo `notificarVendasNovas` (`src/lib/marketplaces/notificar.ts`) é o ponto de entrada para o futuro webhook do TikTok.

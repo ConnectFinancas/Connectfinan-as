@@ -24,6 +24,7 @@ import {
 } from "@/lib/marketplaces/tipos";
 import { ImportarVendas } from "@/components/marketplaces/ImportarVendas";
 import { PainelAjustes } from "@/components/marketplaces/PainelAjustes";
+import { PainelTelegram } from "@/components/marketplaces/PainelTelegram";
 
 const brl = formatCurrencyPrecise;
 const pct = (v: number) => `${v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
@@ -168,6 +169,10 @@ export default function MarketplacesPage() {
     { nome: "Sobra", valor: resumo.margem, cor: CORES.sobra },
   ];
   const plataformasComVenda = [...new Set(vendas.map((v) => v.plataforma))];
+
+  if (!client.temMarketplaces) {
+    return <div className="card card-dashed p-8 text-center text-sm text-muted">A aba Marketplaces não está habilitada para este cliente.</div>;
+  }
 
   return (
     <div className="space-y-5">
@@ -460,6 +465,7 @@ export default function MarketplacesPage() {
         <ImportarVendas clientSlug={slug} onImportado={recarregar} />
         <PainelAjustes key={JSON.stringify(config)} clientSlug={slug} config={config} qtdCustos={custos.size} onSalvo={recarregar} />
       </div>
+      <PainelTelegram clientSlug={slug} />
     </div>
   );
 }

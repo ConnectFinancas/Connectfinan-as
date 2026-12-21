@@ -12,7 +12,7 @@ type Estado =
   | { fase: "parado" }
   | { fase: "lendo" }
   | { fase: "enviando"; enviadas: number; total: number }
-  | { fase: "ok"; total: number; ignoradas: number; avisos: string[]; periodo: string }
+  | { fase: "ok"; total: number; novas: number; ignoradas: number; avisos: string[]; periodo: string; notificacao: string | null }
   | { fase: "erro"; mensagem: string };
 
 export function ImportarVendas({ clientSlug, onImportado }: { clientSlug: string; onImportado: () => void }) {
@@ -26,6 +26,7 @@ export function ImportarVendas({ clientSlug, onImportado }: { clientSlug: string
       const r = importarTabela(linhas, clientSlug);
       if (r.vendas.length === 0) throw new Error("Nenhuma venda encontrada no arquivo.");
       const rows = r.vendas.map(rowDaVenda);
+      const novasIds: string[] = [];
       for (let i = 0; i < rows.length; i += LOTE) {
         setEstado({ fase: "enviando", enviadas: i, total: rows.length });
         const resp = await fetch(`/api/marketplaces/${clientSlug}/vendas`, {
@@ -37,12 +38,26 @@ export function ImportarVendas({ clientSlug, onImportado }: { clientSlug: string
           const j = await resp.json().catch(() => null);
           throw new Error(j?.erro ?? `Falha ao gravar (HTTP ${resp.status}).`);
         }
+        const j = (await resp.json()) as { novasIds?: string[] };
+        novasIds.push(...(j.novasIds ?? []));
+      }
+      // Avisa no Telegram só das vendas que ainda não existiam (se o Telegram estiver ligado).
+      let notificacao: string | null = null;
+      if (novasIds.length > 0) {
+        const rn = await fetch(`/api/marketplaces/${clientSlug}/notificar`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ids: novasIds }),
+        }).catch(() => null);
+        notificacao = rn?.ok ? ((await rn.json()) as { resultado: string }).resultado : null;
       }
       const datas = r.vendas.map((v) => v.data).sort();
       const fmt = (d: string) => d.split("-").reverse().join("/");
       setEstado({
         fase: "ok",
         total: r.vendas.length,
+        novas: novasIds.length,
+        notificacao,
         ignoradas: r.ignoradas,
         avisos: r.avisos,
         periodo: `${fmt(datas[0])} a ${fmt(datas[datas.length - 1])}`,
@@ -84,9 +99,11 @@ export function ImportarVendas({ clientSlug, onImportado }: { clientSlug: string
       {estado.fase === "ok" && (
         <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-800 dark:text-emerald-300">
           <p className="flex items-center gap-1.5 font-medium">
-            <CheckCircle2 size={14} /> {estado.total.toLocaleString("pt-BR")} vendas importadas ({estado.periodo})
+            <CheckCircle2 size={14} /> {estado.total.toLocaleString("pt-BR")} vendas importadas ({estado.periodo}) ·{" "}
+            {estado.novas.toLocaleString("pt-BR")} novas
             {estado.ignoradas > 0 && ` · ${estado.ignoradas} linha(s) ignoradas`}
           </p>
+          {estado.notificacao && <p className="mt-1">Telegram: {estado.notificacao}</p>}
           {estado.avisos.map((a) => (
             <p key={a} className="mt-1">
               {a}

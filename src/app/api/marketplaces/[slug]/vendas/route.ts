@@ -58,11 +58,22 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/marketp
     if (invalida) return Response.json({ erro: `Venda inválida: ${invalida.id ?? "(sem id)"}` }, { status: 400 });
 
     const admin = createAdminClient();
+
+    // Quais dessas vendas ainda não existiam — só elas geram notificação depois.
+    const existentes = new Set<string>();
+    for (let i = 0; i < linhas.length; i += 200) {
+      const ids = linhas.slice(i, i + 200).map((v) => v.id);
+      const { data, error } = await admin.from("mkt_vendas").select("id").in("id", ids);
+      if (error) throw new Error(error.message);
+      for (const r of data ?? []) existentes.add(r.id as string);
+    }
+
     for (let i = 0; i < linhas.length; i += LOTE_GRAVACAO) {
       const { error } = await admin.from("mkt_vendas").upsert(linhas.slice(i, i + LOTE_GRAVACAO), { onConflict: "id" });
       if (error) throw new Error(error.message);
     }
-    return Response.json({ gravadas: linhas.length });
+    const novasIds = linhas.filter((v) => !existentes.has(v.id)).map((v) => v.id);
+    return Response.json({ gravadas: linhas.length, novasIds });
   } catch (e) {
     return erroInterno(e);
   }
