@@ -87,6 +87,7 @@ export const clients: Client[] = [
     theme: "light",
     conciliacaoExterna: true,
     temInformacoesDre: true,
+    temMarketplaces: true,
   },
   {
     slug: "connect",

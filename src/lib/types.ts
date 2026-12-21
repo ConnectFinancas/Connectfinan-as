@@ -42,6 +42,9 @@ export type Client = {
   // Quando true, mostra a aba "Precificação" — calculadora de margem/preço por produto e
   // plataforma de venda, com ponto de equilíbrio a partir dos custos fixos cadastrados.
   temPrecificacao?: boolean;
+  // Quando true, mostra a aba "Marketplaces" — lucro venda a venda (TikTok Shop, Mercado Livre,
+  // Shopee) a partir das vendas importadas/sincronizadas, com alertas de prejuízo, frete e desconto.
+  temMarketplaces?: boolean;
 };
 
 export type MonthlyFinancials = {
