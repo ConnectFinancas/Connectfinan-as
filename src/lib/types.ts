@@ -24,7 +24,9 @@ export type Client = {
   // "financeiro" (padrão) mostra o painel financeiro normal (DRE, Contas a Pagar/Receber etc.).
   // "tarefas" troca todo o painel por um quadro de tarefas estilo Todoist — usado pra clientes
   // que na verdade são espaços de organização interna, não empresas com financeiro de verdade.
-  tipo?: "financeiro" | "tarefas";
+  // "marketplaces" é um painel enxuto só com a aba Marketplaces (lucro venda a venda + Telegram),
+  // pra lojas de marketplace que não usam o financeiro completo — não precisa de dados financeiros.
+  tipo?: "financeiro" | "tarefas" | "marketplaces";
   // Quando true, esconde a aba "Conciliação Bancária" do menu do cliente — usado quando a
   // conciliação já é feita fora do sistema (ex.: direto no Conta Azul), como a Store Pluss.
   conciliacaoExterna?: boolean;
@@ -42,8 +44,8 @@ export type Client = {
   // Quando true, mostra a aba "Precificação" — calculadora de margem/preço por produto e
   // plataforma de venda, com ponto de equilíbrio a partir dos custos fixos cadastrados.
   temPrecificacao?: boolean;
-  // Quando true, mostra a aba "Marketplaces" — lucro venda a venda (TikTok Shop, Mercado Livre,
-  // Shopee) a partir das vendas importadas/sincronizadas, com alertas de prejuízo, frete e desconto.
+  // Quando true, mostra a aba "Marketplaces" também no painel financeiro completo (clientes do tipo
+  // "marketplaces" já têm a aba sempre, ver temAbaMarketplaces em lib/data/clients.ts).
   temMarketplaces?: boolean;
 };
 

@@ -24,7 +24,7 @@ Para adicionar um novo cliente: cadastre-o em `src/lib/data/clients.ts`, crie um
 
 ## Marketplaces (lucro venda a venda)
 
-Aba "Marketplaces" (clientes com `temMarketplaces` em `src/lib/data/clients.ts`): resumo do mês, alertas e lucro de cada venda do TikTok Shop, a partir de planilhas importadas na própria tela.
+Aba "Marketplaces" (clientes com `tipo: "marketplaces"` em `src/lib/data/clients.ts` — painel só de vendas, sem financeiro; ou `temMarketplaces: true` num cliente do financeiro completo): resumo do mês, alertas e lucro de cada venda do TikTok Shop, a partir de planilhas importadas na própria tela.
 
 Para colocar no ar:
 
@@ -32,7 +32,7 @@ Para colocar no ar:
 2. Notificações no celular (Telegram, gratuito):
    - no Telegram, fale com o **@BotFather**, mande `/newbot` e siga os passos; ele devolve um token;
    - na Vercel (Settings → Environment Variables), crie `TELEGRAM_BOT_TOKEN` com esse token e faça um novo deploy;
-   - na aba Marketplaces do cliente, clique em **Conectar meu Telegram** e siga os 3 passos da tela.
+   - na aba Marketplaces de cada cliente, clique em **Conectar meu Telegram** e siga os 3 passos da tela.
 3. Resumo diário: o `vercel.json` agenda `/api/marketplaces/resumo-diario` todo dia às 08h07 (Brasília). Defina `CRON_SECRET` na Vercel para o cron se autenticar.
 
 Venda nova importada gera notificação (uma por venda até 10; acima disso, um resumo). O mesmo `notificarVendasNovas` (`src/lib/marketplaces/notificar.ts`) é o ponto de entrada para o futuro webhook do TikTok.

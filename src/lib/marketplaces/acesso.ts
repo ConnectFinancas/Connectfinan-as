@@ -1,11 +1,11 @@
 import { createClient as createServerClient } from "@/lib/supabase/server";
-import { getClient } from "@/lib/data/clients";
+import { getClient, temAbaMarketplaces } from "@/lib/data/clients";
 
 // Quem pode ler/gravar os dados de Marketplaces de um cliente — mesmo critério do proxy.ts:
 // admin vê tudo; colaborador só os clientes liberados em colaborador_clientes; login de cliente só
 // o próprio painel. As rotas gravam com a service role key, então essa checagem é a porta.
 export async function podeAcessarCliente(slug: string): Promise<boolean> {
-  if (!getClient(slug)?.temMarketplaces) return false;
+  if (!temAbaMarketplaces(getClient(slug))) return false;
   const supabase = await createServerClient();
   const {
     data: { user },

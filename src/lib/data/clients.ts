@@ -87,7 +87,6 @@ export const clients: Client[] = [
     theme: "light",
     conciliacaoExterna: true,
     temInformacoesDre: true,
-    temMarketplaces: true,
   },
   {
     slug: "connect",
@@ -118,7 +117,61 @@ export const clients: Client[] = [
     regime: "Simples Nacional",
     theme: "light",
   },
+  // Lojas de marketplace com painel só de Marketplaces (tipo "marketplaces"): lucro venda a venda e
+  // notificações no Telegram, sem o financeiro completo. Razão social, CNPJ e regime ainda não
+  // informados.
+  {
+    slug: "la-modas",
+    name: "LA Modas",
+    legalName: "LA Modas",
+    cnpj: "—",
+    segment: "Moda · Marketplaces",
+    monogram: "LA",
+    accent: "#be185d",
+    accentDark: "#9d174d",
+    status: "ativo",
+    responsible: "Ewerton Lucas",
+    regime: "—",
+    theme: "light",
+    tipo: "marketplaces",
+  },
+  {
+    slug: "trimax-textil",
+    name: "Trimax Têxtil",
+    legalName: "Trimax Têxtil",
+    cnpj: "—",
+    segment: "Têxtil · Marketplaces",
+    monogram: "TT",
+    accent: "#1d4ed8",
+    accentDark: "#1e3a8a",
+    status: "ativo",
+    responsible: "Ewerton Lucas",
+    regime: "—",
+    theme: "light",
+    tipo: "marketplaces",
+  },
+  {
+    slug: "ga-textil",
+    name: "G&A Têxtil",
+    legalName: "G&A Têxtil",
+    cnpj: "—",
+    segment: "Têxtil · Marketplaces",
+    monogram: "GA",
+    accent: "#b45309",
+    accentDark: "#92400e",
+    status: "ativo",
+    responsible: "Ewerton Lucas",
+    regime: "—",
+    theme: "light",
+    tipo: "marketplaces",
+  },
 ];
+
+// Clientes com a aba Marketplaces: os do tipo "marketplaces" (painel só de vendas) e os do
+// financeiro completo que tiverem temMarketplaces ligado.
+export function temAbaMarketplaces(client: Pick<Client, "tipo" | "temMarketplaces"> | undefined): boolean {
+  return Boolean(client && (client.tipo === "marketplaces" || client.temMarketplaces));
+}
 
 export function getClient(slug: string): Client | undefined {
   return clients.find((c) => c.slug === slug);

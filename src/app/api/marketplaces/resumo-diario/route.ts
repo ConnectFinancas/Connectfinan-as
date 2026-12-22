@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { clients } from "@/lib/data/clients";
+import { clients, temAbaMarketplaces } from "@/lib/data/clients";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { enviarResumoDoDia, ontemEmBrasilia } from "@/lib/marketplaces/notificar";
 import { telegramConfigurado } from "@/lib/marketplaces/telegram";
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
   if (!telegramConfigurado()) return Response.json({ erro: "TELEGRAM_BOT_TOKEN não configurado." }, { status: 400 });
   const dia = ontemEmBrasilia();
   const resultado: Record<string, string> = {};
-  for (const c of clients.filter((c) => c.temMarketplaces && c.status === "ativo")) {
+  for (const c of clients.filter((c) => temAbaMarketplaces(c) && c.status === "ativo")) {
     try {
       resultado[c.slug] = (await enviarResumoDoDia(c.slug, dia)) ? "enviado" : "sem Telegram ou sem vendas";
     } catch (e) {

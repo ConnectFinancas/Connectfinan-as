@@ -2,7 +2,8 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ChevronDown, ChevronRight, Info, Loader2, Search } from "lucide-react";
-import { useFinance } from "@/lib/store/FinanceContext";
+import { useParams } from "next/navigation";
+import { getClient, temAbaMarketplaces } from "@/lib/data/clients";
 import { formatCurrencyPrecise } from "@/lib/format";
 import {
   Alerta,
@@ -52,8 +53,9 @@ const CORES = {
 type FiltroSituacao = "todas" | "aprovada" | "cancelada" | "reembolsada" | "prejuizo" | "alertas";
 
 export default function MarketplacesPage() {
-  const { client } = useFinance();
-  const slug = client.slug;
+  // Sem useFinance(): clientes do tipo "marketplaces" não têm FinanceProvider.
+  const slug = useParams<{ client: string }>().client;
+  const client = getClient(slug);
 
   const [mes, setMes] = useState(mesAtual);
   const [plataforma, setPlataforma] = useState<"todas" | PlataformaVenda>("todas");
@@ -170,7 +172,7 @@ export default function MarketplacesPage() {
   ];
   const plataformasComVenda = [...new Set(vendas.map((v) => v.plataforma))];
 
-  if (!client.temMarketplaces) {
+  if (!temAbaMarketplaces(client)) {
     return <div className="card card-dashed p-8 text-center text-sm text-muted">A aba Marketplaces não está habilitada para este cliente.</div>;
   }
 
