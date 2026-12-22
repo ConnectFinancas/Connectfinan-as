@@ -9,6 +9,7 @@ import {
   LucideIcon,
   ReceiptText,
   Settings2,
+  ShoppingBag,
   UploadCloud,
 } from "lucide-react";
 import { Client } from "@/lib/types";
@@ -75,6 +76,14 @@ export function clientNavItems(base: string): NavItem[] {
       icon: ArrowLeftRight,
     },
     {
+      href: `${base}/marketplaces`,
+      label: "Marketplaces",
+      shortLabel: "Marketplaces",
+      pageTitle: "Marketplaces",
+      subtitle: "Lucro venda a venda · TikTok Shop, Mercado Livre e Shopee",
+      icon: ShoppingBag,
+    },
+    {
       href: `${base}/precificacao`,
       label: "Precificação",
       shortLabel: "Precificação",
@@ -121,7 +130,7 @@ export function clientNavItems(base: string): NavItem[] {
 // (conciliação externa, sem Informações do DRE) — usado tanto pelo menu horizontal padrão
 // quanto pela barra lateral (navLayout: "sidebar").
 export function visibleNavItems(
-  client: Pick<Client, "conciliacaoExterna" | "temInformacoesDre" | "temPrecificacao">,
+  client: Pick<Client, "conciliacaoExterna" | "temInformacoesDre" | "temPrecificacao" | "temMarketplaces">,
   base: string
 ): NavItem[] {
   return clientNavItems(base).filter((item) => {
@@ -129,6 +138,7 @@ export function visibleNavItems(
     if (!client.temInformacoesDre && item.href === `${base}/informacoes-dre`) return false;
     if (!client.temPrecificacao && item.href === `${base}/precificacao`) return false;
     if (!client.temPrecificacao && item.href === `${base}/simulador`) return false;
+    if (!client.temMarketplaces && item.href === `${base}/marketplaces`) return false;
     return true;
   });
 }

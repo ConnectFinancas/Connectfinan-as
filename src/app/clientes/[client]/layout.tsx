@@ -44,7 +44,9 @@ export default async function ClientLayout({ children, params }: LayoutProps<"/c
   const { client: slug } = await params;
   const client = getClient(slug);
   const ehTarefas = client?.tipo === "tarefas";
-  if (!client || client.status === "inativo" || (!ehTarefas && !getFinanceData(slug))) notFound();
+  const ehMarketplaces = client?.tipo === "marketplaces";
+  const semFinanceiro = ehTarefas || ehMarketplaces;
+  if (!client || client.status === "inativo" || (!semFinanceiro && !getFinanceData(slug))) notFound();
 
   const shell = (
     <div
@@ -59,16 +61,22 @@ export default async function ClientLayout({ children, params }: LayoutProps<"/c
     >
       <IconRail client={client} />
       <div className={`flex min-h-screen flex-col ${client.navLayout === "sidebar" ? "sm:pl-56" : "sm:pl-14"}`}>
-        {ehTarefas ? <TarefasHeader client={client} /> : <ClientHeader client={client} />}
+        {ehTarefas ? (
+          <TarefasHeader client={client} />
+        ) : ehMarketplaces ? (
+          <TarefasHeader client={client} subtitulo="Vendas e lucro nos marketplaces" etiqueta="Marketplaces" />
+        ) : (
+          <ClientHeader client={client} />
+        )}
         <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">{children}</main>
         <ClientFooter clientName={client.name} />
       </div>
     </div>
   );
 
-  // Clientes do tipo "tarefas" não têm dados financeiros — não passam pelo FinanceProvider
-  // (que exige um seed financeiro cadastrado em financeRegistry).
-  if (ehTarefas) return shell;
+  // Clientes do tipo "tarefas" e "marketplaces" não têm dados financeiros — não passam pelo
+  // FinanceProvider (que exige um seed financeiro cadastrado em financeRegistry).
+  if (semFinanceiro) return shell;
 
   return (
     <FinanceProvider key={client.slug} client={client}>

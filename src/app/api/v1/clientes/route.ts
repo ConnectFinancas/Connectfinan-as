@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   if (!autorizadoExterno(request)) return respostaNaoAutorizado();
 
   const dados = clients
-    .filter((c) => c.tipo !== "tarefas")
+    .filter((c) => c.tipo !== "tarefas" && c.tipo !== "marketplaces")
     .map((c) => ({
       slug: c.slug,
       nome: c.name,
