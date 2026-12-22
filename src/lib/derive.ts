@@ -148,6 +148,8 @@ export function emptyMarketplaceManual(): Record<MarketplaceCanal, MarketplaceMe
     comissao: Array(12).fill(0),
     freteDescontado: Array(12).fill(0),
     ads: Array(12).fill(0),
+    armazenamento: Array(12).fill(0),
+    anuncios: Array(12).fill(0),
   });
   return { mercadoLivre: canal(), shopee: canal(), shein: canal(), tiktok: canal() };
 }

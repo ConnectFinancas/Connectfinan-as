@@ -244,7 +244,27 @@ export const storePlussData: ClientFinanceData = {
   // Tiktok juntos) — usa o novo campo canaisComissaoDestacada (derive.ts/types.ts) pra tirar só o
   // Tiktok dessa soma genérica sem contar em dobro (conferido numericamente: a soma dos dois agora
   // bate com o total de antes).
-  dataVersion: 39,
+  // Bump 39 → 40: Novembro/2026 (índice 10) da aba "Informações do DRE" — Mercado Livre e Tiktok,
+  // a partir do novo sistema da loja, "Atoma Full" (substituiu o GestorSeller/Mercado Turbo),
+  // telas "Resumo financeiro" e "DRE" (mes=2026-11). Mercado Livre: receita R$730.088,44, cmv
+  // R$353.852,10 (Imposto R$73.008,84 fora, mesmo critério de sempre), comissao R$77.130,23,
+  // freteDescontado R$101.587,09. Tiktok: receita R$382.369,95, cmv R$168.747,33 (Custo dos
+  // produtos + extraviados + amostras, Imposto R$43.030,08 fora), comissao R$70.813,78 (exclui
+  // Comissão de afiliados, que vai à parte), freteDescontado R$7.495,97, ads R$3.632,69.
+  // Novo lançamento Contas a Pagar: "Afiliados Tiktok" de novembro (R$28.961,09, id p1724, mesmo
+  // padrão de Jun/Jul/Set/Out).
+  // 2 campos novos em MarketplaceMensal (types.ts): "armazenamento" e "anuncios" — o Mercado Livre
+  // nunca tinha detalhamento próprio de Anúncios/Armazenamento antes (só existia o campo "ads",
+  // já reservado pra "Afiliados Mercado Livre", que segue pendente/zerado). A pedido do Ewerton:
+  // "Anúncios (ADS)" do ML (R$14.704,24) vira linha "Ads Mercado Livre" dentro de "Deduções de
+  // Receita Ligadas à Venda" (mesmo grupo do Afiliados); "Armazenamento Full" do ML (R$5.309,30)
+  // vira linha "Armazenamento Full (Mercado Livre)" dentro de uma seção nova, "Despesas
+  // Logísticas" — ambas adicionadas em custosVariaveisDre. Shopee/Shein de novembro ficam de fora
+  // por ora — pendente confirmação do Ewerton se os canais ainda existem nesse sistema novo.
+  // O próprio Atoma Full avisa que 37 de 11.893 itens vendidos no Mercado Livre em novembro estão
+  // sem custo cadastrado no UpSeller (lucro deles aparece inflado) — não é algo pra corrigir
+  // aqui, o Ewerton vai alinhar isso na origem; só uma ressalva sobre o CMV de novembro.
+  dataVersion: 40,
 
   // Agosto/2026 — números que o Ewerton passou a partir do relatório de cada plataforma (01/08 a
   // 31/08). Índice 7 = agosto. Setembro/2026 (índice 8) seguiu exatamente as mesmas regras de
@@ -283,13 +303,31 @@ export const storePlussData: ClientFinanceData = {
       // Imposto retido pelo ML sobre vendas (R$53.844,41) fica de fora de propósito — confirmado
       // com o Ewerton que é só informativo no relatório, não é descontado de verdade do que a
       // Store Pluss recebe (coerente com o padrão histórico, que nunca incluiu esse valor).
-      receita: [0, 0, 0, 986206.55, 1130083.33, 1435690.35, 1031264.96, 840780.34, 717316.38, 555020.16, 0, 0],
-      cmv: [0, 0, 0, 392940.14, 442756.6, 583944.9, 494594.0, 402180.0, 330367.0, 258585.9, 0, 0],
-      comissao: [0, 0, 0, 162758.59, 169738.49, 188871.7, 85081.5, 56197.83, 79654.63, 65947.36, 0, 0],
-      freteDescontado: [0, 0, 0, 167818.31, 181548.4, 211377.6, 139541.96, 114865.02, 104395.35, 77883.2, 0, 0],
+      // Novembro/2026: aba "DRE" do Atoma Full (novo sistema, substituiu o GestorSeller/Mercado
+      // Turbo), filtro conta=ml, mes=2026-11. receita = Faturamento (R$730.088,44, "Vendas
+      // aprovadas do mês, já sem o que foi reembolsado" — mesmo critério de sempre). cmv = Custo
+      // dos produtos (R$353.852,10) — Imposto (R$73.008,84) fica de fora, mesmo critério histórico
+      // (confirmado: é só informativo, não desconta de verdade). comissao = Tarifa de venda
+      // (R$77.130,23, já com desconto de campanhas embutido, linha única no relatório novo).
+      // freteDescontado = Frete pago pelo vendedor (R$101.587,09). Ainda não existia detalhamento
+      // de Armazenamento/Anúncios pro Mercado Livre antes — ver armazenamento/anuncios abaixo.
+      receita: [0, 0, 0, 986206.55, 1130083.33, 1435690.35, 1031264.96, 840780.34, 717316.38, 555020.16, 730088.44, 0],
+      cmv: [0, 0, 0, 392940.14, 442756.6, 583944.9, 494594.0, 402180.0, 330367.0, 258585.9, 353852.1, 0],
+      comissao: [0, 0, 0, 162758.59, 169738.49, 188871.7, 85081.5, 56197.83, 79654.63, 65947.36, 77130.23, 0],
+      freteDescontado: [0, 0, 0, 167818.31, 181548.4, 211377.6, 139541.96, 114865.02, 104395.35, 77883.2, 101587.09, 0],
       // Agosto/2026 de Afiliados Mercado Livre ainda não informado — o Ewerton confirmou que quer
-      // incluir, mas falta o valor. Preencher assim que ele mandar (índice 7).
+      // incluir, mas falta o valor. Preencher assim que ele mandar (índice 7). O relatório novo do
+      // Atoma Full não mostra uma linha de "Comissão de afiliados" separada pro Mercado Livre (só
+      // Tiktok tem essa linha) — segue zerado.
       ads: Array(12).fill(0),
+      // Novembro/2026: "Armazenamento Full" (R$5.309,30, "Cobranças do Full lidas da fatura do
+      // Mercado Livre") — a pedido do Ewerton, vira linha própria dentro de "Despesas Logísticas"
+      // (nova seção no DRE), em vez de ficar junto com Ads/Afiliados.
+      armazenamento: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5309.3, 0],
+      // Novembro/2026: "Anúncios (ADS)" (R$14.704,24) — distinto de "Afiliados Mercado Livre"
+      // acima (que segue pendente/zerado); primeira vez que esse canal tem anúncio próprio
+      // detalhado, igual já acontecia com Ads Shopee/Ads Tiktok.
+      anuncios: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14704.24, 0],
     },
     shopee: {
       receita: [0, 0, 0, 108645.61, 164422.41, 87670.33, 56141.23, 52535.26, 47133.56, 0, 0, 0],
@@ -301,6 +339,8 @@ export const storePlussData: ClientFinanceData = {
       // partir de setembro, o Ewerton preenche o valor pago direto aqui (sem lançamento próprio
       // em Contas a Pagar) — setembro R$ 5.088,05.
       ads: [0, 0, 0, 0, 0, 0, 0, 0, 5088.05, 0, 0, 0],
+      armazenamento: Array(12).fill(0),
+      anuncios: Array(12).fill(0),
     },
     shein: {
       // Outubro/2026: 23 camisas vendidas, informado direto pelo Ewerton (sem relatório) — receita
@@ -311,6 +351,8 @@ export const storePlussData: ClientFinanceData = {
       comissao: [0, 0, 0, 0, 301.65, 374.9248, 223.128, 0, 0, 0, 0, 0],
       freteDescontado: Array(12).fill(0),
       ads: Array(12).fill(0),
+      armazenamento: Array(12).fill(0),
+      anuncios: Array(12).fill(0),
     },
     tiktok: {
       // Outubro/2026: "DRE Simplificado" do GestorSeller. receita = Faturamento (R$330.568,79).
@@ -328,11 +370,24 @@ export const storePlussData: ClientFinanceData = {
       // operacionais" do DRE Simplificado, diferente de afiliados) ganhou linha própria "Ads
       // Tiktok" em linhasDestaqueDre (mesmo padrão do Ads Shopee) — primeira vez que esse canal
       // tem ads preenchido.
-      receita: [0, 0, 0, 35564.37, 59357.68, 75469.33, 47552.63, 105339.24, 123064.49, 330568.79, 0, 0],
-      cmv: [0, 0, 0, 9930.7, 7927.5, 38826.0, 23619.8, 51561.0, 58131.0, 157105.79, 0, 0],
-      comissao: [0, 0, 0, 7829.38, 7122.92, 4636.92, 6147.79, 29926.1, 29647.74, 59156.03, 0, 0],
-      freteDescontado: [0, 0, 0, 0, 0, 7120.73, 1983.96, 0, 0, 3538.05, 0, 0],
-      ads: [0, 0, 0, 0, 0, 0, 0, 0, 0, 11650.0, 0, 0],
+      // Novembro/2026: aba "DRE" do Atoma Full (novo sistema, substituiu o GestorSeller),
+      // conta=tiktok, mes=2026-11. receita = Faturamento (R$382.369,95, já líquido de reembolso).
+      // cmv = Custo dos produtos + Custo de produtos extraviados + Custo de produtos de amostras
+      // (R$167.618,33 + R$1.034,00 + R$95,00 = R$168.747,33) — Imposto (R$43.030,08) fica de fora,
+      // mesmo critério de sempre. comissao = Comissão + Taxa de serviço + Taxa por item vendido +
+      // Outras tarifas e ajustes + Tarifas estimadas − Desconto do Tiktok Shop − Compensações do
+      // Tiktok Shop (R$35.939,19 + R$25.342,57 + R$41.324,00 + R$443,59 + R$241,41 − R$27.817,78 −
+      // R$4.659,20 = R$70.813,78) — exclui "Comissão de afiliados" (R$28.961,09), que entra à
+      // parte em Contas a Pagar (categoria "Afiliados Tiktok", id p1724), mesmo padrão dos meses
+      // anteriores. freteDescontado = Frete pago pelo vendedor + Frete de amostras (R$7.468,43 +
+      // R$27,54 = R$7.495,97). ads = Anúncios/ADS (R$3.632,69).
+      receita: [0, 0, 0, 35564.37, 59357.68, 75469.33, 47552.63, 105339.24, 123064.49, 330568.79, 382369.95, 0],
+      cmv: [0, 0, 0, 9930.7, 7927.5, 38826.0, 23619.8, 51561.0, 58131.0, 157105.79, 168747.33, 0],
+      comissao: [0, 0, 0, 7829.38, 7122.92, 4636.92, 6147.79, 29926.1, 29647.74, 59156.03, 70813.78, 0],
+      freteDescontado: [0, 0, 0, 0, 0, 7120.73, 1983.96, 0, 0, 3538.05, 7495.97, 0],
+      ads: [0, 0, 0, 0, 0, 0, 0, 0, 0, 11650.0, 3632.69, 0],
+      armazenamento: Array(12).fill(0),
+      anuncios: Array(12).fill(0),
     },
   },
 
@@ -387,6 +442,17 @@ export const storePlussData: ClientFinanceData = {
     },
     // Mercado Livre ainda não tem valor de afiliados, fica pendente do Ewerton.
     { rotulo: "Afiliados Mercado Livre", marketplaceCampo: { canal: "mercadoLivre", campo: "ads" }, grupo: "Deduções de Receita Ligadas à Venda" },
+    // Novembro/2026: "Anúncios (ADS)" do Mercado Livre (relatório DRE do Atoma Full) — primeira vez
+    // que esse canal tem anúncio próprio detalhado (distinto de Afiliados, acima).
+    { rotulo: "Ads Mercado Livre", marketplaceCampo: { canal: "mercadoLivre", campo: "anuncios" }, grupo: "Deduções de Receita Ligadas à Venda" },
+    // A pedido do Ewerton: "Armazenamento Full" (cobrança do próprio Mercado Livre pela fatura do
+    // Full) vira linha própria dentro de "Despesas Logísticas" — nova seção, separada das
+    // deduções ligadas à venda, já que é um custo de logística/armazenagem, não de venda em si.
+    {
+      rotulo: "Armazenamento Full (Mercado Livre)",
+      marketplaceCampo: { canal: "mercadoLivre", campo: "armazenamento" },
+      grupo: "Despesas Logísticas",
+    },
     {
       rotulo: "Frete Descontado direto do Tiktok",
       marketplaceCampo: { canal: "tiktok", campo: "freteDescontado" },
@@ -434,6 +500,8 @@ export const storePlussData: ClientFinanceData = {
     "Imposto",
     "Devoluções e Reembolso",
     "Afiliados Mercado Livre",
+    "Ads Mercado Livre",
+    "Armazenamento Full (Mercado Livre)",
     "Ads Shopee",
     "Afiliados Tiktok",
     "Ads Tiktok",
@@ -2031,6 +2099,7 @@ export const storePlussData: ClientFinanceData = {
     { id: "p1718", favorecido: "Jusinete Cabral da Silva", categoria: "Fretes pagos", classificacao: "DESPESAS LOGISTICAS", vencimento: "2026-11-14", valor: 1100.0, status: "pago", pagamento: "2026-11-14", descricao: "Transferência enviada pelo Pix|Jusinete Cabral da Silva", conta: "Nubank St" },
     { id: "p1719", favorecido: "LALAMOVE TECNOLOGIA (BRASIL) LTDA.", categoria: "Frete Sobre Vendas", classificacao: "DESPESAS LOGISTICAS", vencimento: "2026-11-14", valor: 189.82, status: "pago", pagamento: "2026-11-14", descricao: "Transferência enviada pelo Pix|LALAMOVE TECNOLOGIA (BRASIL) LTDA.", conta: "Nubank St" },
     { id: "p1720", favorecido: "Leonardo Amaral Echeverria", categoria: "Serv de Terceiros", classificacao: "DESPESAS C/ PESSOAL", vencimento: "2026-11-14", valor: 100.0, status: "pago", pagamento: "2026-11-14", descricao: "Transferência enviada pelo Pix|Leonardo Amaral Echeverria", conta: "Nubank St" },
+    { id: "p1724", favorecido: "Tiktok", categoria: "Afiliados Tiktok", classificacao: "DESPESAS COMERCIAIS / MARKETING", vencimento: "2026-11-30", valor: 28961.09, status: "pago", pagamento: "2026-11-30", descricao: "Comissão de afiliados Tiktok - novembro/2026 (aba DRE, Atoma Full)" },
     { id: "p1018", favorecido: "CLARO", categoria: "Telefonia Móvel", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-12-06", valor: 142.89, status: "pendente", descricao: "Fatura Claro consolidada em um único lançamento (a pedido do Ewerton)" },
     { id: "p972", favorecido: "ELETROPAULO (ENEL SP)", categoria: "Energia Elétrica", classificacao: "DESPESAS ADMINISTRATIVAS", vencimento: "2026-12-01", valor: 94.61, status: "pendente", descricao: "Unidade 2. Valor de julho (entre 24 e 95). Pago de 01 a 14" },
     { id: "p1017", favorecido: "Folha de Pagamento (Equipe)", categoria: "Salários", classificacao: "DESPESAS C/ PESSOAL", vencimento: "2026-12-01", valor: 11867.6, status: "pendente", descricao: "Salário + Vale-Transporte de toda a equipe, consolidado em um único lançamento (a pedido do Ewerton)" },

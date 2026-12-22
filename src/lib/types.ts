@@ -173,6 +173,15 @@ export type MarketplaceMensal = {
   // Mercado Livre) — meses sem relatório automático pra puxar esse valor; o cliente digita aqui
   // mês a mês. Existe em todos os canais, mas só é exibido nos que o cliente pediu.
   ads: number[];
+  // Armazenagem cobrada pelo próprio marketplace (ex.: Armazenamento Full do Mercado Livre) —
+  // deduzida direto do repasse, igual freteDescontado/ads. Existe em todos os canais pra manter o
+  // formato uniforme, mas só é exibido/usado nos que o cliente pediu.
+  armazenamento: number[];
+  // Anúncios pagos dentro do próprio marketplace quando o canal já relata esse valor separado de
+  // ads/afiliados (ex.: Anúncios (ADS) do Mercado Livre, distinto de "Afiliados Mercado Livre" em
+  // ads acima). Existe em todos os canais pra manter o formato uniforme, mas só é exibido/usado
+  // nos que o cliente pediu.
+  anuncios: number[];
 };
 
 // Uma linha de dedução do DRE que aparece destacada, entre a Receita e o "Lucro Bruto ou Valor a
