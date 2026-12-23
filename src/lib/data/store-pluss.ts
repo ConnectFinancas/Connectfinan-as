@@ -264,7 +264,15 @@ export const storePlussData: ClientFinanceData = {
   // O próprio Atoma Full avisa que 37 de 11.893 itens vendidos no Mercado Livre em novembro estão
   // sem custo cadastrado no UpSeller (lucro deles aparece inflado) — não é algo pra corrigir
   // aqui, o Ewerton vai alinhar isso na origem; só uma ressalva sobre o CMV de novembro.
-  dataVersion: 40,
+  // Bump 40 → 41: hotfix — o bump anterior quebrou a página em produção pra quem já tinha
+  // marketplaceManual salvo no navegador. preencherMarketplaceComSeed (FinanceContext.tsx) tinha
+  // uma lista fixa de campos (sem os 2 novos, "armazenamento"/"anuncios") usada pra mesclar o
+  // dado salvo com o seed novo; como o objeto é montado com "as MarketplaceMensal" (cast, sem
+  // checagem estrutural), o TypeScript não acusou — só quebrava em runtime, no navegador de quem
+  // já tinha dado de Store Pluss salvo, com "Cannot read properties of undefined". Corrigido a
+  // lista de campos; esse bump força todo navegador (inclusive quem já quebrou) a reconstruir o
+  // marketplaceManual do zero com a função já corrigida.
+  dataVersion: 41,
 
   // Agosto/2026 — números que o Ewerton passou a partir do relatório de cada plataforma (01/08 a
   // 31/08). Índice 7 = agosto. Setembro/2026 (índice 8) seguiu exatamente as mesmas regras de
