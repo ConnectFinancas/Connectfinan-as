@@ -73,21 +73,18 @@ export const connectEcommerceData: ClientFinanceData = {
   // Serviços CONNECT = 40% do Valor a Gastar), usando a Receita e a Inadimplência já reconciliadas
   // contra a Connect (Bump 3→4 e 4→5 do Contas a Receber): Setembro (Receita R$21.948,01,
   // Inadimplência R$3.564,00) e Outubro (Receita R$19.672,01, Inadimplência R$1.288,00).
-  // Bump 5 → 6: Novembro e Dezembro conciliados contra os lançamentos reais da Connect Matriz
-  // (connect.ts, classificação "HONORÁRIOS - CONNECT E-COMMERCE" — são os clientes da filial
-  // E-commerce, que aparecem lá só porque o relatório do IXC sai misturado; a Connect Matriz em si
-  // não foi alterada, só lida). 54 dos 67 lançamentos provisórios de Nov/Dez (que tinham sido
-  // estimados com o valor fixo do honorário, todos "pendente") ganharam o status/valor/data reais
-  // (a maioria "recebido", com data de recebimento). 13 lançamentos continuam "pendente" por não
-  // terem equivalente ainda no relatório da Matriz (2K Style, RS Moda Feminina, Style Power *,
-  // Hendhyx * e outros — "*" = o de dezembro, o de novembro já foi reconciliado). 2 lançamentos
-  // novos de dezembro que faltavam no provisório (r440 Hendhyx R$988,00 — lote de 4 meses — e r441
-  // RR Baby Confecções R$400,00, cliente novo) foram adicionados. Receita recalculada: Novembro
-  // R$19.729,39 (Inadimplência R$1.535,00) e Dezembro R$25.208,01 (Inadimplência R$12.240,01 —
-  // ainda alta porque dezembro não fechou). Adicionadas as despesas desses 2 meses (p41-p48), que
+  // Bump 5 → 6: Novembro conciliado contra os lançamentos reais da Connect Matriz (connect.ts,
+  // classificação "HONORÁRIOS - CONNECT E-COMMERCE" — são os clientes da filial E-commerce, que
+  // aparecem lá só porque o relatório do IXC sai misturado; a Connect Matriz em si não foi
+  // alterada, só lida). 30 dos 34 lançamentos provisórios de novembro (que tinham sido estimados
+  // com o valor fixo do honorário, todos "pendente") ganharam o status/valor/data reais (a maioria
+  // "recebido", com data de recebimento); 4 continuam "pendente" por não terem equivalente ainda
+  // no relatório da Matriz (2K Style, RS Moda Feminina, Style Power, Hendhyx). Receita recalculada:
+  // Novembro R$19.729,39 (Inadimplência R$1.535,00). Adicionadas as despesas do mês (p41-p44), que
   // ainda estavam zeradas, com a mesma fórmula de sempre (Imposto 6%; Comissão Vitor e André 25% e
   // Comissão Sócios Connect 25% do Valor a Gastar; Prestação de Serviços CONNECT 40% do Valor a
-  // Gastar).
+  // Gastar). Dezembro NÃO foi mexido nessa rodada — o Ewerton ainda não enviou as informações desse
+  // mês; os lançamentos provisórios de dezembro (r407-r439) continuam como estavam.
   dataVersion: 6,
 
   ocultarCmv: true,
@@ -539,41 +536,39 @@ export const connectEcommerceData: ClientFinanceData = {
   { id: "r404", cliente: "RS MODA FEMININA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-11-25", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r405", cliente: "STYLE POWER COMERCIO DE VESTUARIO LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-11-25", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r406", cliente: "HENDHYX MULTISSETORIAL LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-11-30", valor: 247.0, status: "pendente", descricao: "Honorário mensal" },
-  { id: "r407", cliente: "MOYSES GOMES JUSTINO", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-05", valor: 297.0, status: "recebido", recebimento: "2026-12-05", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r408", cliente: "AB CHERUBINI LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 347.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r409", cliente: "ADDC STORE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 397.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r410", cliente: "ALLEZZA - PRIME LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1621.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r411", cliente: "ANDRESSA ESSY STRIBE", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 347.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r412", cliente: "AROME VIP LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 997.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r413", cliente: "ARRIZZA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 499.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r414", cliente: "ATHIRSON DOS SANTOS ANDRADE", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 397.0, status: "pendente", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r415", cliente: "ERICK ESTEVAO", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 997.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r416", cliente: "EVER SHOPPING LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1621.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r417", cliente: "JULIANA NUNES DO NASCIMENTO", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 150.0, status: "pendente", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r418", cliente: "THAYANDERSON TRAJANO NASCIMENTO DA SILVA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 397.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r419", cliente: "STRONG VAREJO E DISTRIBUICAO DE COSMETICOS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1197.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r420", cliente: "VISTA VIPE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 397.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r421", cliente: "VITRA COMERCIO DE VESTUARIO LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1194.0, status: "recebido", recebimento: "2026-12-10", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r422", cliente: "DIEGO ANDRE MOTA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 397.0, status: "recebido", recebimento: "2026-12-15", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r423", cliente: "LUALU LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 397.0, status: "recebido", recebimento: "2026-12-15", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r424", cliente: "MONICA MODAS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 297.0, status: "recebido", recebimento: "2026-12-15", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r425", cliente: "VERSAT LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 347.0, status: "recebido", recebimento: "2026-12-15", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r426", cliente: "WALLU ECOMERCE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 397.0, status: "recebido", recebimento: "2026-12-15", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
+  { id: "r407", cliente: "MOYSES GOMES JUSTINO", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-05", valor: 297.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r408", cliente: "AB CHERUBINI LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r409", cliente: "ADDC STORE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 397.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r410", cliente: "ALLEZZA - PRIME LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1621.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r411", cliente: "ANDRESSA ESSY STRIBE", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r412", cliente: "AROME VIP LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 997.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r413", cliente: "ARRIZZA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 499.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r414", cliente: "ATHIRSON DOS SANTOS ANDRADE", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 97.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r415", cliente: "ERICK ESTEVAO", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 997.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r416", cliente: "EVER SHOPPING LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1621.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r417", cliente: "JULIANA NUNES DO NASCIMENTO", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 150.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r418", cliente: "THAYANDERSON TRAJANO NASCIMENTO DA SILVA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 397.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r419", cliente: "STRONG VAREJO E DISTRIBUICAO DE COSMETICOS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1197.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r420", cliente: "VISTA VIPE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 397.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r421", cliente: "VITRA COMERCIO DE VESTUARIO LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-10", valor: 1194.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r422", cliente: "DIEGO ANDRE MOTA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 397.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r423", cliente: "LUALU LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 397.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r424", cliente: "MONICA MODAS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 297.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r425", cliente: "VERSAT LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r426", cliente: "WALLU ECOMERCE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-15", valor: 397.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r427", cliente: "CACTOS MODA FEMININA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 316.67, status: "pendente", descricao: "Honorário mensal" },
-  { id: "r428", cliente: "CARINA BOMBAS - COMERCIO E SERVICOS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-12", valor: 425.0, status: "recebido", recebimento: "2026-12-12", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
+  { id: "r428", cliente: "CARINA BOMBAS - COMERCIO E SERVICOS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 647.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r429", cliente: "DEBORA ALESSANDRA SAMPAIO DE SOUZA SILVA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 316.67, status: "pendente", descricao: "Honorário mensal" },
   { id: "r430", cliente: "GABRIEL DAMASCENO DA SILVA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 197.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r431", cliente: "GABRIEL PRATES PEREIRA DOS SANTOS", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 2662.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r432", cliente: "GUILHERME SILVA DOS SANTOS", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r433", cliente: "VESTBEM MODAS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 316.67, status: "pendente", descricao: "Honorário mensal" },
   { id: "r434", cliente: "VITRA NEGOCIOS DIGITAIS LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-20", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
-  { id: "r435", cliente: "2K STYLE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-03", valor: 1388.0, status: "pendente", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
+  { id: "r435", cliente: "2K STYLE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-25", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r436", cliente: "DR STORE LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-25", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
   { id: "r437", cliente: "GUILHERME DOS SANTOS TEIXEIRA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-25", valor: 497.0, status: "pendente", descricao: "Honorário mensal" },
-  { id: "r438", cliente: "RS MODA FEMININA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-03", valor: 2235.0, status: "pendente", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r439", cliente: "STYLE POWER COMERCIO DE VESTUARIO LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-03", valor: 1735.0, status: "pendente", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r440", cliente: "HENDHYX MULTISSETORIAL LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-03", valor: 988.0, status: "pendente", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
-  { id: "r441", cliente: "RR BABY CONFECCOES LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-14", valor: 400.0, status: "recebido", recebimento: "2026-12-14", descricao: "Honorário mensal (conciliado com relatório real do IXC via Connect Matriz)" },
+  { id: "r438", cliente: "RS MODA FEMININA LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-25", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
+  { id: "r439", cliente: "STYLE POWER COMERCIO DE VESTUARIO LTDA", categoria: "Honorários Connect Ecommerce", classificacao: "Honorários", vencimento: "2026-12-25", valor: 347.0, status: "pendente", descricao: "Honorário mensal" },
   ],
 
   seedPayables: [
@@ -621,10 +616,6 @@ export const connectEcommerceData: ClientFinanceData = {
   { id: "p42", favorecido: "Vitor e André", categoria: "Comissão Vitor e André (25%)", classificacao: "DESPESA C/ PESSOAS", vencimento: "2026-11-01", valor: 4252.66, status: "pago", pagamento: "2026-11-01", descricao: "Comissão Vitor e André (25%) — Novembro/2026, calculado sobre o Valor a Gastar do mês" },
   { id: "p43", favorecido: "Sócios Connect", categoria: "Comissão Sócios Connect (25%)", classificacao: "DESPESA C/ PESSOAS", vencimento: "2026-11-01", valor: 4252.66, status: "pago", pagamento: "2026-11-01", descricao: "Comissão Sócios Connect (25%) — Novembro/2026, calculado sobre o Valor a Gastar do mês" },
   { id: "p44", favorecido: "Connect", categoria: "Prestação de Serviços CONNECT (40%)", classificacao: "DESPESAS ADMINISTRATIVAS / MARKETING", vencimento: "2026-11-01", valor: 6804.25, status: "pago", pagamento: "2026-11-01", descricao: "Prestação de Serviços CONNECT (40%) — Novembro/2026, calculado sobre o Valor a Gastar do mês" },
-  { id: "p45", favorecido: "Receita Federal", categoria: "Imposto sobre Honorários (6%)", classificacao: "IMPOSTOS", vencimento: "2026-12-01", valor: 1512.48, status: "pago", pagamento: "2026-12-01", descricao: "Imposto (6% da receita de honorários) — Dezembro/2026" },
-  { id: "p46", favorecido: "Vitor e André", categoria: "Comissão Vitor e André (25%)", classificacao: "DESPESA C/ PESSOAS", vencimento: "2026-12-01", valor: 2863.88, status: "pago", pagamento: "2026-12-01", descricao: "Comissão Vitor e André (25%) — Dezembro/2026, calculado sobre o Valor a Gastar do mês" },
-  { id: "p47", favorecido: "Sócios Connect", categoria: "Comissão Sócios Connect (25%)", classificacao: "DESPESA C/ PESSOAS", vencimento: "2026-12-01", valor: 2863.88, status: "pago", pagamento: "2026-12-01", descricao: "Comissão Sócios Connect (25%) — Dezembro/2026, calculado sobre o Valor a Gastar do mês" },
-  { id: "p48", favorecido: "Connect", categoria: "Prestação de Serviços CONNECT (40%)", classificacao: "DESPESAS ADMINISTRATIVAS / MARKETING", vencimento: "2026-12-01", valor: 4582.21, status: "pago", pagamento: "2026-12-01", descricao: "Prestação de Serviços CONNECT (40%) — Dezembro/2026, calculado sobre o Valor a Gastar do mês" },
   ],
 
   seedCategoriasPagar: [
