@@ -1,11 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, Download, Pencil, Tag, Trash2, X } from "lucide-react";
+import { Check, Copy, Download, ListChecks, Pencil, Tag, Trash2, X } from "lucide-react";
 import { CategoryTag } from "@/components/CategoryTag";
 import { StatusBadge } from "@/components/StatusBadge";
 import { LancamentoModal } from "@/components/client/LancamentoModal";
 import { BulkClassificacaoModal } from "@/components/client/BulkClassificacaoModal";
+import { ListagemPagamentosModal } from "@/components/client/ListagemPagamentosModal";
 import { useFinance } from "@/lib/store/FinanceContext";
 import { displayStatus } from "@/lib/derive";
 import { dreMonths } from "@/lib/constants";
@@ -30,6 +31,7 @@ export default function ContasAPagarPage() {
   const [modalAberto, setModalAberto] = useState(false);
   const [editEntry, setEditEntry] = useState<Payable | null>(null);
   const [bulkClassifAberto, setBulkClassifAberto] = useState(false);
+  const [listagemAberta, setListagemAberta] = useState(false);
   const [selecionados, setSelecionados] = useState<string[]>([]);
   const [busca, setBusca] = useState("");
   const [statusFiltro, setStatusFiltro] = useState("todos");
@@ -229,6 +231,13 @@ export default function ContasAPagarPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-brand-900">{selecionados.length} selecionado{selecionados.length > 1 ? "s" : ""}</span>
               <button
+                onClick={() => setListagemAberta(true)}
+                className="flex items-center gap-1.5 rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs font-medium text-brand-700 hover:bg-surface-muted transition-colors"
+              >
+                <ListChecks size={12} />
+                Listagem para pagamentos
+              </button>
+              <button
                 onClick={() => setBulkClassifAberto(true)}
                 className="flex items-center gap-1.5 rounded-lg border border-border-subtle px-2.5 py-1.5 text-xs font-medium text-brand-700 hover:bg-surface-muted transition-colors"
               >
@@ -341,6 +350,7 @@ export default function ContasAPagarPage() {
       {bulkClassifAberto && (
         <BulkClassificacaoModal tipo="pagar" ids={selecionados} onClose={() => { setBulkClassifAberto(false); setSelecionados([]); }} />
       )}
+      {listagemAberta && <ListagemPagamentosModal ids={selecionados} onClose={() => setListagemAberta(false)} />}
     </div>
   );
 }
