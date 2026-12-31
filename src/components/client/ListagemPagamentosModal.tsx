@@ -97,7 +97,7 @@ export function ListagemPagamentosModal({ ids, onClose }: { ids: string[]; onClo
                           onClick={() => toggleDestaque(p.id)}
                           style={{ background: destacado ? "#ffff00" : "#fff", cursor: "pointer" }}
                         >
-                          <td style={{ padding: "6px 10px", fontSize: 12, border: "1px solid #999", color: "#000" }}>{p.favorecido !== p.descricao ? `${p.favorecido} - ${p.descricao}` : p.descricao}</td>
+                          <td style={{ padding: "6px 10px", fontSize: 12, border: "1px solid #999", color: "#000" }}>{p.favorecido}</td>
                           <td style={{ padding: "6px 10px", fontSize: 12, textAlign: "right", border: "1px solid #999", color: "#000", whiteSpace: "nowrap" }}>
                             {formatCurrencyPrecise(p.valor)}
                           </td>
