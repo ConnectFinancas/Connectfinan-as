@@ -2,7 +2,7 @@
 // (%)" e "Taxa Fixa por Venda (R$)" na Calculadora de Precificação. Marketplace muda taxa sem
 // aviso — trate como ponto de partida editável, não como fonte de verdade; confira sempre na
 // Central do Vendedor antes de decisões importantes.
-export const TAXAS_CONFERIDAS_EM = "24/09/2026";
+export const TAXAS_CONFERIDAS_EM = "21/12/2026";
 
 export type Plataforma = "shopee" | "tiktok";
 
@@ -26,9 +26,23 @@ export function taxasAutomaticas(plataforma: Plataforma, preco: number): FaixaTa
     const faixa = faixaShopee(preco);
     return { comissaoPct: faixa.comissaoPct + TAXA_SERVICO_PAGAMENTO_SHOPEE, taxaFixa: faixa.taxaFixa };
   }
-  // TikTok Shop — Programa de Frete Grátis: comissão fixa de 6% sobre o valor do produto,
-  // independente do preço, sem taxa fixa por venda separada (regras de jul/2026).
-  return { comissaoPct: 6, taxaFixa: 0 };
+  const faixa = faixaTiktok(preco);
+  return { comissaoPct: faixa.comissaoPct + TAXA_SERVICO_FRETE_TIKTOK, taxaFixa: faixa.taxaFixa };
+}
+
+// TikTok Shop — regra que vale desde 15/07/2026 (Central do Vendedor, atualizada em 12/06/2026):
+// comissão de 10% + R$ 4 por item abaixo de R$ 50, e 6% + R$ 6 por item a partir de R$ 50 (base
+// = preço depois do desconto do vendedor). Por cima disso, todo vendedor entra automaticamente no
+// Programa de Frete (SFP), que cobra mais 6% de taxa de serviço (teto de R$ 50 por item — só pesa
+// acima de ~R$ 833, então fica de fora da conta simplificada aqui). Conferido com o extrato real
+// da Store Pluss de nov/2026: comissão + serviço + taxa por item ficaram em ~27% do faturamento
+// (sem contar afiliados), contra os 6% fixos que essa tabela usava antes.
+export const TAXA_SERVICO_FRETE_TIKTOK = 6;
+export const TETO_SERVICO_FRETE_TIKTOK = 50;
+
+export function faixaTiktok(preco: number): FaixaTaxa {
+  if (preco < 50) return { comissaoPct: 10, taxaFixa: 4 };
+  return { comissaoPct: 6, taxaFixa: 6 };
 }
 
 export const PLATAFORMA_LABEL: Record<Plataforma, string> = {

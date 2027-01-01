@@ -5,17 +5,26 @@ import { LogoutButton } from "@/components/LogoutButton";
 
 // Header dedicado pros clientes do tipo "tarefas" (ex.: Ewerton) — sem as abas financeiras,
 // já que esse cliente não tem DRE/Contas a Pagar/etc., só o quadro de tarefas.
-export function TarefasHeader({ client }: { client: Client }) {
+// Também usado pelos clientes do tipo "marketplaces", com outro subtítulo/etiqueta.
+export function TarefasHeader({
+  client,
+  subtitulo = "Quadro de tarefas e demandas",
+  etiqueta = "Tarefas",
+}: {
+  client: Client;
+  subtitulo?: string;
+  etiqueta?: string;
+}) {
   return (
     <header className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b border-border-subtle">
       <div className="flex items-start justify-between gap-4 px-5 lg:px-8 pt-5 pb-4">
         <div>
           <h1 className="text-xl font-semibold text-brand-900">{client.name}</h1>
-          <p className="mt-0.5 text-sm text-muted">Quadro de tarefas e demandas</p>
+          <p className="mt-0.5 text-sm text-muted">{subtitulo}</p>
         </div>
         <div className="flex items-center gap-3">
           <span className="hidden md:inline-flex items-center rounded-full border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-muted">
-            Tarefas · {client.name}
+            {etiqueta} · {client.name}
           </span>
           <Link
             href="/"

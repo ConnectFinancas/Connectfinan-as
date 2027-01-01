@@ -57,9 +57,10 @@ export default function ClientDashboardPage() {
 
   useEffect(() => {
     if (client?.tipo === "tarefas") router.replace(`/clientes/${params.client}/tarefas`);
+    if (client?.tipo === "marketplaces") router.replace(`/clientes/${params.client}/marketplaces`);
   }, [client, params.client, router]);
 
-  if (client?.tipo === "tarefas") return null;
+  if (client?.tipo === "tarefas" || client?.tipo === "marketplaces") return null;
   return <ResumoFinanceiro />;
 }
 

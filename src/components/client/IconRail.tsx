@@ -49,7 +49,7 @@ export function IconRail({ client }: { client: Client }) {
       <div className={sidebar ? "h-px bg-border-subtle" : "h-px w-6 bg-border-subtle"} />
 
       <Link
-        href={client.tipo === "tarefas" ? `${base}/tarefas` : base}
+        href={client.tipo === "tarefas" ? `${base}/tarefas` : client.tipo === "marketplaces" ? `${base}/marketplaces` : base}
         title={client.name}
         className={`flex items-center gap-2.5 ${sidebar ? "px-1" : ""}`}
       >

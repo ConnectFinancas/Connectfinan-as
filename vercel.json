@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/marketplaces/resumo-diario",
+      "schedule": "7 11 * * *"
+    }
+  ]
+}
